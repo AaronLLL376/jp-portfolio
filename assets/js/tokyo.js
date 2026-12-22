@@ -593,6 +593,7 @@ export function createTokyo(canvas, opts = {}) {
       if (Math.abs(d) > 0.0005) { lifts[i] += d * k2; moving = true; wardMeshes[i].position.y = lifts[i]; }
       const f = clamp(lifts[i] / 0.5, 0, 1);
       wardMeshes[i].material.color.copy(wardMeshes[i].userData.base).lerp(ORANGE, f * 0.92);
+      wardMeshes[i].material.emissive.copy(ORANGE).multiplyScalar(f * Math.min(1, bU.uGlow.value) * 0.6);
     }
     if (moving) renderer.shadowMap.needsUpdate = true;
 

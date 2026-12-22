@@ -1,473 +1,98 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>互動式日本軟體工程師履歷指南</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <style>
-        body {
-            font-family: 'Noto Sans TC', sans-serif;
-            background-color: #f8f9fa;
-            color: #343a40;
-            scroll-behavior: smooth;
-        }
-        .nav-link {
-            transition: all 0.3s ease;
-            border-left: 3px solid transparent;
-        }
-        .nav-link:hover {
-            background-color: #e9ecef;
-            border-left-color: #007bff;
-            color: #0056b3;
-            transform: translateX(5px);
-        }
-        .content-section {
-            padding-top: 2rem;
-        }
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 300px;
-            max-height: 400px;
-        }
-        @media (min-width: 768px) {
-            .chart-container {
-                height: 400px;
-            }
-        }
-        .tag {
-            transition: background-color 0.3s ease;
-        }
-        .btn-toggle {
-            transition: all 0.3s ease;
-        }
-        .btn-toggle.active {
-            background-color: #007bff;
-            color: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日本工程師履歷指南｜CTSS</title>
+<meta name="description" content="履歴書與職務経歴書怎麼分、專案成果怎麼量化、SE 與 PG 該強調什麼，附 23 個日文技術用語查詢。">
+<link rel="canonical" href="https://ctssjpit.site/resume.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CTSS">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://ctssjpit.site/resume.html">
+<meta property="og:title" content="日本工程師履歷指南｜CTSS">
+<meta property="og:description" content="履歴書與職務経歴書怎麼分、專案成果怎麼量化、SE 與 PG 該強調什麼，附 23 個日文技術用語查詢。">
+<meta property="og:image" content="https://ctssjpit.site/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2f5f8">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="jp-portfolio/assets/img/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" href="assets/img/sub-resume.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body class="antialiased">
-    <div class="min-h-screen lg:grid lg:grid-cols-12">
-        <!-- 側邊欄導航 (Sticky) -->
-        <aside class="lg:col-span-3 lg:h-screen lg:sticky top-0 bg-white p-6 shadow-lg">
-            <div class="flex flex-col h-full">
-                <h1 class="text-2xl font-bold text-gray-800 mb-8">日本SE履歷指南</h1>
-                <nav id="main-nav" class="flex-grow">
-                    <ul class="space-y-2">
-                        <li><a href="#section-1" class="nav-link block p-3 rounded-lg font-medium text-gray-700">核心概念</a></li>
-                        <li><a href="#section-2" class="nav-link block p-3 rounded-lg font-medium text-gray-700">職務経歴書撰寫</a></li>
-                        <li><a href="#section-3" class="nav-link block p-3 rounded-lg font-medium text-gray-700">成果物與客製化</a></li>
-                        <li><a href="#section-4" class="nav-link block p-3 rounded-lg font-medium text-gray-700">專業用語集 (設計模式與實務)</a></li>
-                    </ul>
-                </nav>
-                 <div class="mt-auto text-center text-xs text-gray-500">
-                    <p>互動式履歷指南 v1.4</p>
-                </div>
-            </div>
-        </aside>
-
-        <!-- 主要內容區塊 -->
-        <main class="lg:col-span-9 p-6 md:p-10">
-            <!-- 核心概念 -->
-            <div id="section-1" class="content-section">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">核心概念：日本求職的兩份關鍵文件</h2>
-                <p class="text-lg text-gray-600 mb-8">在日本求職，特別是軟體工程師等技術職位，通常需要準備兩份核心文件。這兩份文件各有其目的，理解它們的區別是成功的第一步。</p>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                        <h3 class="text-2xl font-bold text-blue-600 mb-3">1. 履歴書</h3>
-                        <p class="font-semibold mb-2">用途：基本個人資料</p>
-                        <p class="text-gray-700 mb-4">這是一份標準化格式的文件，用於快速篩選應徵者的基本條件。它像一張官方的個人名片。</p>
-                        <ul class="list-disc list-inside space-y-2 text-gray-700">
-                            <li>內容： 基礎個人資訊、教育背景、專業證照、語言能力、以及應聘動機簡述。</li>
-                            <li>重點： 格式統一、整潔乾淨、照片得體。</li>
-                            <li>印象： 展現您的嚴謹與細心。</li>
-                        </ul>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl shadow-md border-2 border-blue-500 ring-4 ring-blue-100">
-                        <h3 class="text-2xl font-bold text-blue-600 mb-3">2. 職務経歴書 (Shokumu Keirekisho)</h3>
-                        <p class="font-semibold mb-2">用途：專業能力與經驗詳述</p>
-                        <p class="text-gray-700 mb-4">這份文件格式自由，是技術主管判斷您專業能力的**決勝關鍵**。您需要在此詳細展現您的技術實力與專案貢獻。</p>
-                        <ul class="list-disc list-inside space-y-2 text-gray-700">
-                            <li>內容： 深度專案實務、技術棧與版本細節、系統架構參與度、量化的開發成果。</li>
-                            <li>重點： 內容詳實、量化成果、邏輯清晰。</li>
-                            <li>印象： 證明您是解決問題的專家。</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <hr class="my-10 border-gray-300">
-
-            <!-- 職務経歴書撰寫 -->
-            <div id="section-2" class="content-section">
-                <h2 class="text-3xl font-bold text-gray-900 mb-2">職務経歴書撰寫：展現您的專業價值</h2>
-                <p class="text-lg text-gray-600 mb-8">這份文件是您與技術主管溝通的橋樑。以下將引導您如何策略性地呈現您的專案經驗與技術能力。</p>
-
-                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 mb-8">
-                    <h3 class="text-2xl font-bold text-gray-800 mb-4">1. 專案經歷：從「做了什麼」到「創造什麼價值」</h3>
-                    <p class="mb-6">單純列出工作內容是不夠的。您需要使用**量化數據**與**專業動詞**來展現您的具體貢獻。請點擊下方按鈕，感受前後差異。</p>
-                    <div class="flex justify-center mb-6">
-                        <div class="bg-gray-200 rounded-full p-1 flex">
-                            <button id="btn-before" class="btn-toggle px-6 py-2 rounded-full font-semibold text-gray-700 active">優化前</button>
-                            <button id="btn-after" class="btn-toggle px-6 py-2 rounded-full font-semibold text-gray-700">優化後 ✨</button>
-                        </div>
-                    </div>
-                    <div id="project-example" class="grid md:grid-cols-2 gap-6 p-4 bg-gray-50 rounded-lg">
-                        <div id="example-before">
-                            <h4 class="font-bold text-lg mb-2">優化前的寫法 (普通)</h4>
-                            <div class="bg-white p-4 rounded shadow-sm border">
-                                <p class="font-semibold">■ 担当内容</p>
-                                <ul class="list-disc list-inside text-gray-600 mt-2">
-                                    <li>資料庫查詢速度很慢，我負責優化。</li>
-                                    <li>導入了程式碼審查。</li>
-                                    <li>負責部署工作。</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div id="example-after" class="hidden">
-                             <h4 class="font-bold text-lg mb-2">優化後的寫法 (專業)</h4>
-                            <div class="bg-white p-4 rounded shadow-sm border border-blue-400">
-                                <p class="font-semibold">■ 担当内容</p>
-                                <ul class="list-disc list-inside text-gray-800 mt-2 space-y-1">
-                                    <li>データベースの<strong class="text-blue-600">インデックス最適化</strong>により、クエリ応答時間を<strong class="text-blue-600">10秒から0.5秒</strong>に<strong class="text-blue-600">短縮</strong>。</li>
-                                    <li>標準化された<strong class="text-blue-600">コードレビュー</strong>を導入し、バグ発生率を<strong class="text-blue-600">20%削減</strong>。</li>
-                                    <li>デプロイメントパイプラインを<strong class="text-blue-600">自動化</strong>し、デプロイ時間を<strong class="text-blue-600">30分から5分</strong>に<strong class="text-blue-600">効率化</strong>。</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                    <h3 class="text-2xl font-bold text-gray-800 mb-4">2. 技術棧與工程經驗</h3>
-                     <p class="mb-6">清晰地展示您的技術廣度與開發流程深度，是獲得面試官青睞的關鍵。</p>
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <div>
-                            <h4 class="font-semibold text-xl mb-3">A. 技術要素 (Technical Stack)</h4>
-                            <p class="text-gray-600 mb-4">請依據應徵公司的需求，重點突顯您熟練的技術。</p>
-                            <div id="tech-stack-container" class="space-y-4"></div>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-xl mb-3">B. 流程經驗 (工程経験)</h4>
-                            <p class="text-gray-600 mb-4">您在軟體開發生命週期(SDLC)中的經驗。點擊圖表中的階段以查看更多資訊。</p>
-                            <div class="chart-container">
-                                <canvas id="sdlcChart"></canvas>
-                            </div>
-                             <p id="sdlc-info" class="mt-4 text-center text-gray-600 h-10"></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <hr class="my-10 border-gray-300">
-
-            <!-- 成果物與客製化 -->
-            <div id="section-3" class="content-section">
-                <h2 class="text-3xl font-bold text-gray-900 mb-2">成果物與客製化：展現您的獨特優勢</h2>
-                 <p class="text-lg text-gray-600 mb-8">除了標準的履歷內容，提供可驗證的成果，並針對應徵職位客製化您的自我介紹，將使您脫穎而出。</p>
-                 <div class="grid md:grid-cols-2 gap-8">
-                    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                        <h3 class="text-2xl font-bold text-gray-800 mb-4">1. 成果物一覧 (Portfolio)</h3>
-                        <p class="mb-4 text-gray-600">一份獨立的成果列表是證明您實作能力的最佳方式。提供可公開的連結 (如 GitHub) 會大幅加分。</p>
-                        <div class="bg-gray-50 p-4 rounded-lg border">
-                            <h4 class="font-semibold mb-2">範例格式：</h4>
-                            <ul class="list-none space-y-2">
-                                <li class="flex items-start"><span class="font-bold w-28 shrink-0">名稱:</span><span> 個人作品集網站</span></li>
-                                <li class="flex items-start"><span class="font-bold w-28 shrink-0">對應專案:</span><span> 職務経歴書 No.3</span></li>
-                                <li class="flex items-start"><span class="font-bold w-28 shrink-0">貢獻內容:</span><span> 畫面設計、前端實作</span></li>
-                                <li class="flex items-start"><span class="font-bold w-28 shrink-0">連結:</span><a href="#" class="text-blue-600 hover:underline">https://github.com/your-repo</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                        <h3 class="text-2xl font-bold text-gray-800 mb-4">2. 自我PR/志望動機客製化</h3>
-                        <p class="mb-4 text-gray-600">根據您應徵的職位是「系統工程師(SE)」還是「程式設計師(PG)」，您的自我推薦重點應有所不同。請選擇您想應徵的職位：</p>
-                        <div class="flex mb-4 border-b">
-                            <button id="btn-se" class="role-btn flex-1 p-3 font-semibold border-b-2 border-blue-500 text-blue-600">系統工程師 (SE)</button>
-                            <button id="btn-pg" class="role-btn flex-1 p-3 font-semibold border-b-2 border-transparent text-gray-500">程式設計師 (PG)</button>
-                        </div>
-                        <div id="role-content"></div>
-                    </div>
-                 </div>
-            </div>
-            
-            <hr class="my-10 border-gray-300">
-
-            <!-- 專業用語集 (深度後端強化) -->
-            <div id="section-4" class="content-section">
-                <h2 class="text-3xl font-bold text-gray-900 mb-2">專業用語集 (深度後端：設計模式與實務)</h2>
-                <p class="text-lg text-gray-600 mb-6">本節術語聚焦於軟體開發的**「方法論」**與**「品質」**，包括物件導向、API 設計原則、業務邏輯建模以及資料層優化。使用這些詞彙，能有效證明您在技術決策和系統設計方面的成熟度。</p>
-                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                    <input type="text" id="glossary-search" placeholder="搜尋術語..." class="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-gray-100">
-                                    <th class="p-3 font-semibold text-sm text-gray-600 border-b">中文 (CN)</th>
-                                    <th class="p-3 font-semibold text-sm text-gray-600 border-b">日文專業術語 (JP)</th>
-                                    <th class="p-3 font-semibold text-sm text-gray-600 border-b">適用情境 (實務深度)</th>
-                                </tr>
-                            </thead>
-                            <tbody id="glossary-table">
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <div class="fixed bottom-8 right-8 z-50">
-        <a href="index.html"
-            class="inline-flex items-center px-5 py-3 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition duration-300"
-            style="box-shadow: 0 4px 16px rgba(37,99,235,0.12);">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-            </svg>
-            返回首頁
-        </a>
-    </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const data = {
-        techStack: {
-            "OS/基礎環境": ["Linux", "Windows", "Unix"],
-            "資料庫 (DB)": ["Oracle", "SQLServer", "MySQL"],
-            "後端語言": ["Java", "C#", "PHP", "Python"],
-            "前端語言": ["HTML", "CSS", "JavaScript", "JQuery"],
-            "框架/工具": ["Spring", "Hibernate", "ASP.Net", "Apache", "Tomcat", "Weblogic"]
-        },
-        sdlc: {
-            labels: ['要件定義', '基本設計', '詳細設計', '製造/実装', '単体テスト', '結合テスト', 'システムテスト', '運用・保守'],
-            datasets: [{
-                label: '工程經驗',
-                data: [1, 1, 1, 1, 1, 1, 1, 1],
-                backgroundColor: ['#3b82f6', '#3b82f6', '#3b82f6', '#60a5fa', '#60a5fa', '#60a5fa', '#60a5fa', '#93c5fd'],
-                borderColor: 'rgba(54, 162, 235, 1)',
-                borderWidth: 1
-            }],
-            descriptions: [
-                'Requirements Definition: 與客戶溝通，定義系統需求。',
-                'Basic/Architectural Design: 規劃系統整體架構與模組。',
-                'Detailed Design: 設計每個模組的內部細節與規格。',
-                'Coding/Implementation: 根據設計文件進行程式碼撰寫。',
-                'Unit Test: 針對最小程式單元(函式、模組)進行測試。',
-                'Integration Test: 測試多個模組整合後的互動是否正常。',
-                'System Test: 對整個系統進行全面測試，確保符合需求。',
-                'Operation/Maintenance: 系統上線後的維護、監控與問題修正。'
-            ]
-        },
-        roles: {
-            se: {
-                title: 'SE 職位契合重點',
-                points: ['要件定義', '基本設計', '顧客折衝 (客戶溝通)', 'プロジェクト管理 (專案管理)'],
-                description: '強調您從需求分析到系統設計的「上游工程」能力，以及與客戶溝通協調的軟實力。'
-            }
-            ,
-            pg: {
-                title: 'PG 職位契合重點',
-                points: ['製造/実装', '高品質なコーディング (高質量程式碼)', '単体テスト (單元測試)', 'バグ調査修正 (Bug調查修正)'],
-                description: '突出您在「下游工程」的實作能力，強調程式碼品質、測試的嚴謹度與解決問題的效率。'
-            }
-        },
-        // 深度強化後的後端專業用語集 - 包含設計、API、DB (深) 和 SDLC、品質 (廣)
-        glossary: [
-            // --- 軟體設計 (OO / Design) --- (深度)
-            { cn: '物件導向設計 (OO)', jp: 'オブジェクト指向設計 (OOP)', context: '透過抽象化、繼承、多型等原則來設計可重用與可擴充的程式結構。' },
-            { cn: 'SOLID原則', jp: 'SOLID原則 (SOLIDげんそく)', context: '提高程式碼的**可維護性**和**擴充性**的五大設計原則，用於高質量程式碼。' },
-            { cn: '依賴反轉 (DIP)', jp: '依存性逆転の原則 (DIP)', context: '強調依賴於抽象而非具體實作，透過**依賴注入 (DI)** 實作。' },
-            { cn: '設計模式', jp: 'デザインパターン (Design Pattern)', context: '如工廠模式 (Factory)、策略模式 (Strategy) 等，用於解決重複出現的設計問題。' },
-            { cn: '領域驅動設計 (DDD)', jp: 'ドメイン駆動設計 (DDD)', context: '專注於**業務邏輯 (Domain Model)**，將設計與實作對齊，適用於複雜業務系統。' },
-            { cn: '狀態圖/流程圖', jp: 'シーケンス図 / アクティビティ図', context: '在詳細設計階段用於定義**物件間互動流程**和**業務邏輯執行順序**。' },
-            
-            // --- 專案與流程 (SDLC / Quality) --- (廣度/基礎)
-            { cn: '需求分析', jp: '要件定義 (ようけんていぎ)', context: '與客戶或業務部門確認並記錄系統應實現的功能與非功能性需求。' },
-            { cn: '基本設計', jp: '基本設計 (きほんせっけい)', context: '系統的外部設計，如畫面佈局、API定義、整體架構。' },
-            { cn: '詳細設計', jp: '詳細設計 (しょうさいせっけい)', context: '系統的內部設計，如類別、方法、資料結構等程式碼層面的設計。' },
-            { cn: '品質管理', jp: '品質管理 (QC)', context: '確保開發流程與最終產品符合標準，通常涉及測試覆蓋率、錯誤率。' },
-            { cn: '程式碼審查', jp: 'コードレビュー (Code Review)', context: '透過團隊成員檢視程式碼，提高品質、發現錯誤、並共享知識。' },
-            { cn: '版本控制', jp: 'バージョン管理 (Version Control)', context: '使用 Git/SVN 等工具追蹤程式碼變更，進行協同開發與錯誤回溯。' },
-            { cn: '敏捷開發', jp: 'アジャイル開発 (Agile)', context: '以短週期(Sprint)疊代開發，強調快速響應變化與持續交付。' },
-
-            // --- API / 整合 (API/Integration) & 資料庫程式設計 (DB) --- (深度)
-            { cn: '冪等性', jp: '冪等性 (べきとうせい)', context: '確保重複執行同一請求 (如 POST/PUT) 時，**伺服器狀態不變**，用於高可靠性交易。' },
-            { cn: '資料版本控制', jp: 'データバージョニング', context: '在 API 回應中使用 ETag 或 Last-Modified 等機制，優化快取與併發。' },
-            { cn: '限流/節流', jp: 'レート制限 / スロットリング', context: '限制單一使用者或服務的請求頻率，保護後端資源免受過載攻擊。' },
-            { cn: '認証與授權', jp: '認証 (Authentication) と認可 (Authorization)', context: '區分使用者身份確認 (認証) 與資源訪問權限賦予 (認可) 的實作。' },
-            { cn: '合約優先設計', jp: 'コントラクトファースト', context: '先定義 API 規格 (如 OpenAPI/Swagger)，再實作前後端，確保一致性。' },
-            { cn: 'N+1查詢問題', jp: 'N+1問題', context: 'ORM 常見的效能瓶頸，透過**Eager Loading (積極加載)** 或 JOIN 解決。' },
-            { cn: '索引優化', jp: 'インデックス最適化', context: '根據查詢模式、欄位基數 (Cardinality) 調整索引，是**DB調優**的核心手段。' },
-            { cn: '預存程序', jp: 'ストアドプロシージャ', context: '將複雜業務邏輯儲存在 DB 中，用於**批量操作**、**安全性**與**降低網路延遲**。' },
-            { cn: '資料庫正規化', jp: 'データベース正規化', context: '將資料庫結構設計達到 3NF 或更高層次，以減少資料冗餘、保證一致性。' },
-            { cn: '異步處理', jp: '非同期処理', context: '使用 Message Queue (如 RabbitMQ/Kafka) 進行耗時操作，避免阻塞主線程，提高系統響應速度。' },
-        ]
-    };
-
-    const btnBefore = document.getElementById('btn-before');
-    const btnAfter = document.getElementById('btn-after');
-    const exampleBefore = document.getElementById('example-before');
-    const exampleAfter = document.getElementById('example-after');
-    
-    btnBefore.addEventListener('click', () => {
-        btnBefore.classList.add('active');
-        btnAfter.classList.remove('active');
-        exampleBefore.classList.remove('hidden');
-        exampleAfter.classList.add('hidden');
-    });
-
-    btnAfter.addEventListener('click', () => {
-        btnAfter.classList.add('active');
-        btnBefore.classList.remove('active');
-        exampleAfter.classList.remove('hidden');
-        exampleBefore.classList.add('hidden');
-    });
-    
-    function populateTechStack() {
-        const container = document.getElementById('tech-stack-container');
-        let html = '';
-        for (const category in data.techStack) {
-            html += `<div class="mb-3">
-                        <h5 class="font-semibold text-gray-700">${category}</h5>
-                        <div class="flex flex-wrap gap-2 mt-2">`;
-            data.techStack[category].forEach(tech => {
-                html += `<span class="tag bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">${tech}</span>`;
-            });
-            html += `</div></div>`;
-        }
-        container.innerHTML = html;
-    }
-
-    function renderSdlcChart() {
-        const ctx = document.getElementById('sdlcChart').getContext('2d');
-        const sdlcInfo = document.getElementById('sdlc-info');
-        const chart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: data.sdlc.labels,
-                datasets: data.sdlc.datasets
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return data.sdlc.descriptions[context.dataIndex].split(':')[0];
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        display: false,
-                    },
-                    y: {
-                        ticks: {
-                            font: {
-                                size: 14,
-                                weight: '500'
-                            }
-                        }
-                    }
-                },
-                onClick: (event, elements) => {
-                    if (elements.length > 0) {
-                        const index = elements[0].index;
-                        sdlcInfo.textContent = data.sdlc.descriptions[index];
-                    }
-                }
-            }
-        });
-    }
-
-    const btnSe = document.getElementById('btn-se');
-    const btnPg = document.getElementById('btn-pg');
-    const roleContent = document.getElementById('role-content');
-    
-    function updateRoleContent(role) {
-        const roleData = data.roles[role];
-        let pointsHtml = roleData.points.map(p => `<li class="flex items-center"><span class="w-4 h-4 bg-blue-500 rounded-full mr-3 shrink-0"></span>${p}</li>`).join('');
-        roleContent.innerHTML = `
-            <h4 class="text-xl font-bold text-gray-800 mb-3">${roleData.title}</h4>
-            <p class="text-gray-600 mb-4">${roleData.description}</p>
-            <ul class="space-y-2 font-medium text-gray-700">${pointsHtml}</ul>
-        `;
-    }
-    
-    btnSe.addEventListener('click', () => {
-        btnSe.classList.add('border-blue-500', 'text-blue-600');
-        btnSe.classList.remove('border-transparent', 'text-gray-500');
-        btnPg.classList.add('border-transparent', 'text-gray-500');
-        btnPg.classList.remove('border-blue-500', 'text-blue-600');
-        updateRoleContent('se');
-    });
-
-    btnPg.addEventListener('click', () => {
-        btnPg.classList.add('border-blue-500', 'text-blue-600');
-        btnPg.classList.remove('border-transparent', 'text-gray-500');
-        btnSe.classList.add('border-transparent', 'text-gray-500');
-        btnSe.classList.remove('border-blue-500', 'text-blue-600');
-        updateRoleContent('pg');
-    });
-    
-    const glossaryTable = document.getElementById('glossary-table');
-    const glossarySearch = document.getElementById('glossary-search');
-
-    function populateGlossary(filter = '') {
-        const lowerFilter = filter.toLowerCase();
-        const filteredData = data.glossary.filter(item => 
-            item.cn.toLowerCase().includes(lowerFilter) ||
-            item.jp.toLowerCase().includes(lowerFilter) ||
-            item.context.toLowerCase().includes(lowerFilter)
-        );
-
-        let html = '';
-        if (filteredData.length === 0) {
-            html = '<tr><td colspan="3" class="text-center p-4 text-gray-500">找不到符合條件的術語。</td></tr>';
-        } else {
-            filteredData.forEach(item => {
-                html += `
-                    <tr class="hover:bg-gray-50">
-                        <td class="p-3 border-b border-gray-200">${item.cn}</td>
-                        <td class="p-3 border-b border-gray-200 font-medium">${item.jp}</td>
-                        <td class="p-3 border-b border-gray-200 text-gray-600 text-sm">${item.context}</td>
-                    </tr>
-                `;
-            });
-        }
-        glossaryTable.innerHTML = html;
-    }
-
-    glossarySearch.addEventListener('input', (e) => {
-        populateGlossary(e.target.value);
-    });
-    
-    function init() {
-        populateTechStack();
-        renderSdlcChart();
-        updateRoleContent('se');
-        populateGlossary();
-    }
-
-    init();
-});
-</script>
+<body id="top" data-tone="day">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" aria-label="CTSS 首頁"><svg viewBox="170 280 1620 705" aria-hidden="true"><g fill="currentColor"><path d="M673 496C790 410 880 341 957 351L1392 354C1470 376 1524 455 1501 575 1475 660 1410 738 1284 748L180 736C290 640 440 592 630 602H1300C1330 596 1358 568 1350 529 1335 508 1300 495 1250 497Z"/><path d="M616 833 1778 831C1708 912 1630 960 1553 977L800 975C745 970 685 922 616 833Z"/></g><rect x="1022" y="288" width="117" height="523" rx="37" fill="#f60"/></svg><span>CTSS</span></a>
+<nav aria-label="主選單"><ul>
+<li><a href="index.html#recruit">職缺</a></li>
+<li><a href="index.html#wards">23 區</a></li>
+<li><a href="index.html#process">應徵流程</a></li>
+<li><a href="index.html#visa">簽證與永住</a></li>
+<li><a href="index.html#prepare" aria-current="true">準備工具</a></li>
+<li><a href="index.html#faq">常見問題</a></li>
+</ul></nav>
+<div class="clock" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="face" cx="50" cy="50" r="46"/><path class="tick" d="M50 9v12" transform="rotate(0 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(30 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(60 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(90 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(120 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(150 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(180 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(210 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(240 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(270 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(300 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(330 50 50)"/><path class="hh" d="M50 54V28"/><path class="mm" d="M50 56V17"/><circle class="pin" cx="50" cy="50" r="6"/></svg><span class="num">05:30</span></div>
+<a class="btn small" href="index.html#contact" data-track="CTA|click|header_contact">聯絡我們</a>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<main id="main">
+<section class="sub-hero day" data-view="resume" data-tone-sec="day"><div class="stage" style="background-image:url(assets/img/sub-resume.webp)"></div><div class="wrap"><h1><span class="nb">把做過的事，</span><span class="nb">寫成看得見的差距。</span></h1><p class="lead">在日本應徵工程師，要準備兩份文件。真正決定結果的，是第二份。</p></div></section>
+<section class="sec" data-tone-sec="day" data-bar="solid"><div class="wrap"><h2>兩份文件，兩種任務</h2>
+<div class="papers"><article class="paper"><h3 lang="ja">履歴書</h3><p>你是誰</p><svg viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="#2c3957" stroke-width="3"><path d="M10 10h180v130H10zM10 40h125M10 65h180M10 90h180M10 115h180M60 65v75"/><rect x="145" y="17" width="36" height="42"/></g><circle cx="163" cy="32" r="7" fill="#ff6600"/><path d="M150 57c0-18 26-18 26 0z" fill="#ff6600"/></svg><p>格式固定的個人名片：學歷、證照、語言、照片與動機。整潔就是細心的證明。</p></article>
+<article class="paper key"><h3 lang="ja">職務経歴書</h3><p>你解決過什麼</p><svg viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="#2c3957" stroke-width="3"><path d="M10 10h180v130H10z"/><path d="M24 30h70M24 46h50M24 62h60"/></g><path d="M112 118V92h16v26zM136 118V70h16v48zM160 118V34h16v84z" fill="#ff6600"/><path d="M24 118h70M24 102h52M24 86h64" stroke="#2c3957" stroke-width="3"/></svg><p>格式自由，技術主管用它判斷你：專案、技術版本、架構參與度、量化成果。</p></article></div></div></section>
+<section class="sec alt" data-tone-sec="day" data-bar="solid"><div class="wrap split" id="rewrite"><div><h2>同一件事，<br>換個寫法</h2><div class="tabs" role="tablist" aria-label="寫法比較"><button role="tab" type="button" aria-selected="true" aria-controls="rw-a" id="t-a">優化前</button><button role="tab" type="button" aria-selected="false" aria-controls="rw-b" id="t-b" tabindex="-1">優化後</button></div></div>
+<div class="rwbox"><div role="tabpanel" id="rw-a" aria-labelledby="t-a" class="rw"><p>資料庫查詢速度很慢，我負責優化。</p><p>導入了程式碼審查。</p><p>負責部署工作。</p></div>
+<div role="tabpanel" id="rw-b" aria-labelledby="t-b" class="rw on" lang="ja" hidden><p><b class="num">10 → 0.5 秒</b>データベースのインデックス最適化により、クエリ応答時間を10秒から0.5秒に短縮。</p><p><b class="num">−20%</b>標準化されたコードレビューを導入し、バグ発生率を20%削減。</p><p><b class="num">30 → 5 分</b>デプロイメントパイプラインを自動化し、デプロイ時間を30分から5分に効率化。</p></div></div></div></section>
+<section class="sec" data-tone-sec="day" data-bar="solid"><div class="wrap"><h2>你走過哪幾站？</h2><p class="lead">日本企業很在意你參與的「工程」範圍。點選看每一站在做什麼。</p>
+<div class="sdlc"><ol><li><button type="button" data-d="與客戶溝通，定義系統需求。" aria-pressed="true" lang="ja">要件定義</button></li><li><button type="button" data-d="規劃系統整體架構與模組。" aria-pressed="false" lang="ja">基本設計</button></li><li><button type="button" data-d="設計每個模組的內部細節與規格。" aria-pressed="false" lang="ja">詳細設計</button></li><li><button type="button" data-d="根據設計文件撰寫程式碼。" aria-pressed="false" lang="ja">製造</button></li><li><button type="button" data-d="針對函式、模組等最小單元測試。" aria-pressed="false" lang="ja">単体テスト</button></li><li><button type="button" data-d="測試多個模組整合後的互動。" aria-pressed="false" lang="ja">結合テスト</button></li><li><button type="button" data-d="對整個系統全面測試，確保符合需求。" aria-pressed="false" lang="ja">システムテスト</button></li><li><button type="button" data-d="上線後的維護、監控與問題修正。" aria-pressed="false" lang="ja">運用・保守</button></li></ol><p class="out" aria-live="polite">與客戶溝通，定義系統需求。</p></div>
+<div class="roles"><div class="tabs" role="tablist" aria-label="應徵職位"><button role="tab" type="button" aria-selected="true" aria-controls="r-se" id="t-se">應徵 SE</button><button role="tab" type="button" aria-selected="false" aria-controls="r-pg" id="t-pg" tabindex="-1">應徵 PG</button></div>
+<div role="tabpanel" id="r-se" aria-labelledby="t-se"><p class="lead">強調上游：從需求分析到系統設計，以及與客戶溝通協調。</p><ul class="chips dark-chips" lang="ja"><li>要件定義</li><li>基本設計</li><li>顧客折衝</li><li>プロジェクト管理</li></ul></div>
+<div role="tabpanel" id="r-pg" aria-labelledby="t-pg" hidden><p class="lead">強調實作：程式碼品質、測試的嚴謹度與解決問題的效率。</p><ul class="chips dark-chips" lang="ja"><li>製造／実装</li><li>高品質なコーディング</li><li>単体テスト</li><li>バグ調査修正</li></ul></div></div>
+</div></section>
+<section class="sec alt" data-tone-sec="day" data-bar="solid"><div class="wrap split"><div><h2>技術棧，<br>依職缺挑著寫</h2><p class="lead">熟練的放前面，並註明版本。能公開的作品，附上 GitHub 連結會大幅加分。</p></div><dl class="stack"><div><dt>後端語言</dt><dd><span>Java</span><span>C#</span><span>PHP</span><span>Python</span></dd></div><div><dt>前端</dt><dd><span>HTML</span><span>CSS</span><span>JavaScript</span><span>jQuery</span></dd></div><div><dt>資料庫</dt><dd><span>Oracle</span><span>SQL Server</span><span>MySQL</span></dd></div><div><dt>框架與工具</dt><dd><span>Spring</span><span>Hibernate</span><span>ASP.NET</span><span>Apache</span><span>Tomcat</span><span>WebLogic</span></dd></div><div><dt>OS</dt><dd><span>Linux</span><span>Windows</span><span>Unix</span></dd></div></dl></div></section>
+<section class="sec" data-tone-sec="day" data-bar="solid"><div class="wrap"><div class="jobs-head"><h2>23 個專業用語</h2><div class="f find"><label for="q">搜尋術語</label><input id="q" type="search" placeholder="例如：設計、API、N+1"></div></div>
+<dl class="gloss"><div><dt lang="ja">オブジェクト指向設計 (OOP)</dt><dd><b>物件導向設計 (OO)</b>透過抽象化、繼承、多型等原則來設計可重用與可擴充的程式結構。</dd></div>
+<div><dt lang="ja">SOLID原則 (SOLIDげんそく)</dt><dd><b>SOLID原則</b>提高程式碼的可維護性和擴充性的五大設計原則，用於高質量程式碼。</dd></div>
+<div><dt lang="ja">依存性逆転の原則 (DIP)</dt><dd><b>依賴反轉 (DIP)</b>強調依賴於抽象而非具體實作，透過依賴注入 (DI) 實作。</dd></div>
+<div><dt lang="ja">デザインパターン (Design Pattern)</dt><dd><b>設計模式</b>如工廠模式 (Factory)、策略模式 (Strategy) 等，用於解決重複出現的設計問題。</dd></div>
+<div><dt lang="ja">ドメイン駆動設計 (DDD)</dt><dd><b>領域驅動設計 (DDD)</b>專注於業務邏輯 (Domain Model)，將設計與實作對齊，適用於複雜業務系統。</dd></div>
+<div><dt lang="ja">シーケンス図 / アクティビティ図</dt><dd><b>狀態圖/流程圖</b>在詳細設計階段用於定義物件間互動流程和業務邏輯執行順序。</dd></div>
+<div><dt lang="ja">要件定義 (ようけんていぎ)</dt><dd><b>需求分析</b>與客戶或業務部門確認並記錄系統應實現的功能與非功能性需求。</dd></div>
+<div><dt lang="ja">基本設計 (きほんせっけい)</dt><dd><b>基本設計</b>系統的外部設計，如畫面佈局、API定義、整體架構。</dd></div>
+<div><dt lang="ja">詳細設計 (しょうさいせっけい)</dt><dd><b>詳細設計</b>系統的內部設計，如類別、方法、資料結構等程式碼層面的設計。</dd></div>
+<div><dt lang="ja">品質管理 (QC)</dt><dd><b>品質管理</b>確保開發流程與最終產品符合標準，通常涉及測試覆蓋率、錯誤率。</dd></div>
+<div><dt lang="ja">コードレビュー (Code Review)</dt><dd><b>程式碼審查</b>透過團隊成員檢視程式碼，提高品質、發現錯誤、並共享知識。</dd></div>
+<div><dt lang="ja">バージョン管理 (Version Control)</dt><dd><b>版本控制</b>使用 Git/SVN 等工具追蹤程式碼變更，進行協同開發與錯誤回溯。</dd></div>
+<div><dt lang="ja">アジャイル開発 (Agile)</dt><dd><b>敏捷開發</b>以短週期(Sprint)疊代開發，強調快速響應變化與持續交付。</dd></div>
+<div><dt lang="ja">冪等性 (べきとうせい)</dt><dd><b>冪等性</b>確保重複執行同一請求 (如 POST/PUT) 時，伺服器狀態不變，用於高可靠性交易。</dd></div>
+<div><dt lang="ja">データバージョニング</dt><dd><b>資料版本控制</b>在 API 回應中使用 ETag 或 Last-Modified 等機制，優化快取與併發。</dd></div>
+<div><dt lang="ja">レート制限 / スロットリング</dt><dd><b>限流/節流</b>限制單一使用者或服務的請求頻率，保護後端資源免受過載攻擊。</dd></div>
+<div><dt lang="ja">認証 (Authentication) と認可 (Authorization)</dt><dd><b>認証與授權</b>區分使用者身份確認 (認証) 與資源訪問權限賦予 (認可) 的實作。</dd></div>
+<div><dt lang="ja">コントラクトファースト</dt><dd><b>合約優先設計</b>先定義 API 規格 (如 OpenAPI/Swagger)，再實作前後端，確保一致性。</dd></div>
+<div><dt lang="ja">N+1問題</dt><dd><b>N+1查詢問題</b>ORM 常見的效能瓶頸，透過Eager Loading (積極加載) 或 JOIN 解決。</dd></div>
+<div><dt lang="ja">インデックス最適化</dt><dd><b>索引優化</b>根據查詢模式、欄位基數 (Cardinality) 調整索引，是DB調優的核心手段。</dd></div>
+<div><dt lang="ja">ストアドプロシージャ</dt><dd><b>預存程序</b>將複雜業務邏輯儲存在 DB 中，用於批量操作、安全性與降低網路延遲。</dd></div>
+<div><dt lang="ja">データベース正規化</dt><dd><b>資料庫正規化</b>將資料庫結構設計達到 3NF 或更高層次，以減少資料冗餘、保證一致性。</dd></div>
+<div><dt lang="ja">非同期処理</dt><dd><b>異步處理</b>使用 Message Queue (如 RabbitMQ/Kafka) 進行耗時操作，避免阻塞主線程，提高系統響應速度。</dd></div></dl><p class="none" role="status" hidden>找不到符合的術語，換個關鍵字試試。</p></div></section>
+<section class="sec dark" data-tone-sec="night" data-bar="solid"><div class="wrap next"><h2>寫完了，請人看一次。</h2><div class="cta"><a class="btn" href="career-support.html">申請履歷優化 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="index.html#recruit">查看職缺</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="logo" href="index.html"><svg viewBox="170 280 1620 705" aria-hidden="true"><g fill="currentColor"><path d="M673 496C790 410 880 341 957 351L1392 354C1470 376 1524 455 1501 575 1475 660 1410 738 1284 748L180 736C290 640 440 592 630 602H1300C1330 596 1358 568 1350 529 1335 508 1300 495 1250 497Z"/><path d="M616 833 1778 831C1708 912 1630 960 1553 977L800 975C745 970 685 922 616 833Z"/></g><rect x="1022" y="288" width="117" height="523" rx="37" fill="#f60"/></svg><span lang="ja">株式会社中信システムズ</span></a></div>
+<ul>
+<li><a href="index.html#recruit">招募職缺</a></li><li><a href="culture.html">工程師文化</a></li><li><a href="interview.html">日文面試</a></li><li><a href="resume.html">履歷指南</a></li><li><a href="career-support.html">顧問式訓練</a></li><li><a href="http://www.ctss.co.jp/personal.html">隱私權政策</a></li>
+</ul>
+<p class="fine">© <span id="year">2026</span> <span lang="ja">株式会社中信システムズ</span>・Powered by <a href="https://noravect.com/about/">諾瓦爾工作室</a><br>地圖區界：國土交通省<a href="https://nlftp.mlit.go.jp/ksj/">國土數值情報（行政區域）</a>，經加工。建築高度經誇張，街廓為示意。</p>
+</div></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/pages.js"></script>
 </body>
 </html>

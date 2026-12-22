@@ -1,291 +1,76 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>日文軟體工程師面試準備</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
-    .container { max-width: 1024px; }
-    .card { transition: transform 0.2s, box-shadow 0.2s; }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); }
-    .audio-player { width: 100%; margin-top: 0.5rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日文工程師面試練習｜CTSS</title>
+<meta name="description" content="日文軟體工程師面試的常見問題、技術說明句型與 40 秒自我介紹範本，附音檔可反覆練習。">
+<link rel="canonical" href="https://ctssjpit.site/interview.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CTSS">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://ctssjpit.site/interview.html">
+<meta property="og:title" content="日文工程師面試練習｜CTSS">
+<meta property="og:description" content="日文軟體工程師面試的常見問題、技術說明句型與 40 秒自我介紹範本，附音檔可反覆練習。">
+<meta property="og:image" content="https://ctssjpit.site/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2f5f8">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="jp-portfolio/assets/img/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" href="assets/img/sub-interview.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4 sm:p-6">
-
-<div class="container bg-white rounded-xl shadow-2xl p-6 sm:p-10 space-y-10">
-  <header class="text-center space-y-4">
-    <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900">日文軟體工程師面試區</h1>
-    <p class="text-xl text-gray-600 border-b pb-4">專為面對日文面試官的技術專業人士設計的語音練習平台。</p>
-  </header>
-
-  <!-- 核心技術與經驗說明句型 -->
-  <div class="space-y-6">
-    <h2 class="text-2xl sm:text-3xl font-bold text-indigo-700 border-b-4 border-indigo-200 pb-3">核心技術與經驗說明句型</h2>
-    <div id="phrases-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </div>
-
-  <!-- 面試官常見問題與建議回答開頭 -->
-  <div class="space-y-6">
-    <h2 class="text-2xl sm:text-3xl font-bold text-teal-700 border-b-4 border-teal-200 pb-3">面試官常見問題與建議回答開頭</h2>
-    <div id="questions-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-  </div>
-
-  <!-- 軟體工程師專業自我介紹模板 -->
-  <div class="space-y-8">
-    <h2 class="text-2xl sm:text-3xl font-bold text-red-700 border-b-4 border-red-200 pb-3">軟體工程師專業自我介紹模板 (約40秒)</h2>
-    <div class="bg-red-50 rounded-xl p-6 border border-red-300 shadow-md card flex flex-col">
-      <h3 class="text-xl sm:text-2xl font-bold text-red-800 mb-4">技術背景簡介與志向</h3>
-      <p id="template-se-text" class="text-gray-800 leading-relaxed text-base sm:text-lg mb-4">
-        本日はお忙しい中、面接の機会をいただき、誠にありがとうございます。〇〇と申します。前職では〇年間、主に<strong>クラウド環境におけるバックエンド開発</strong>を担当してまいりました。
-        <br><br>技術スタックとしては、<strong>PythonとDjangoを用いたAPI設計・実装</strong>に強みがあり、特にパフォーマンス改善のプロジェクトにおいて、データベースのクエリ最適化により応答時間を25%短縮した実績がございます。
-        <br><br>貴社が取り組まれている「AIを活用した〇〇システム」に強い魅力を感じており、これまでの経験で培った設計力と問題解決能力を活かし、即戰力として、貴社のプロジェクトに貢献したいと考えております。
-        <br><br>未熟な部分もございますが、新しい技術に対しても積極的に学び、貴社のチームの一員として成長していきたい所存です。どうぞよろしくお願いいたします。
-      </p>
-      <div class="flex items-center space-x-4">
-        <button onclick="playAudio('template-se')" class="px-6 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition duration-300 shadow-lg font-semibold flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
-          </svg>
-          播放
-        </button>
-        <!-- 動態注入 <source>；這裡只留空殼 -->
-        <audio id="audio-template-se" class="audio-player" preload="none" controls></audio>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="fixed bottom-8 right-8 z-50">
-        <a href="index.html"
-            class="inline-flex items-center px-5 py-3 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition duration-300"
-            style="box-shadow: 0 4px 16px rgba(37,99,235,0.12);">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-            </svg>
-            返回首頁
-        </a>
-    </div>
-
-<script>
-  // === 路徑修正：資料夾一律使用正斜線與小寫 ===
-  const AUDIO_BASE = 'interview/';
-
-  // === 檔名對照表（可任意擴充）===
-  // key = 播放用的 id；value = 真實檔名（不含副檔名或含副檔名都可）
-  // 你提供的兩支我先對上；其他音檔可持續在此擴充。
-  const AUDIO_MAP = {
-    'template-se': '軟體工程師專業自我介紹模板.wav',
-    'phrase-agile': 'アジャイル開発手法.wav'
-  };
-
-  // === 工具：將檔名安全轉為 URL（處理空白與中日文）===
-  function encodePathSegment(name) {
-    return encodeURIComponent(name).replace(/%2F/g, '/');
-  }
-
-  // === 回傳某個 id 的候選來源（含 .wav / .mp3 fallback）===
-  function candidateSources(id) {
-    const custom = AUDIO_MAP[id];
-    const list = [];
-
-    if (custom) {
-      // 若對照表已含副檔名，原樣放入；另外補齊另一個常見格式作 fallback
-      const hasExt = /\.(wav|mp3)$/i.test(custom);
-      if (hasExt) {
-        list.push(custom);
-        const alt = custom.toLowerCase().endsWith('.wav')
-          ? custom.replace(/\.wav$/i, '.mp3')
-          : custom.replace(/\.mp3$/i, '.wav');
-        list.push(alt);
-      } else {
-        list.push(custom + '.wav', custom + '.mp3');
-      }
-    }
-
-    // 既有設計相容：id.wav / id.mp3
-    list.push(id + '.wav', id + '.mp3');
-
-    // 去重
-    return Array.from(new Set(list));
-  }
-
-  // === 依 id 動態建立/更新 audio 的 <source> ===
-  function ensureAudioSources(id) {
-    const audioEl = document.getElementById('audio-' + id);
-    if (!audioEl) return null;
-
-    // 若已建立過，不重覆建立
-    if (audioEl.dataset.sourcesReady === '1') return audioEl;
-
-    // 先清空舊的 source
-    while (audioEl.firstChild) audioEl.removeChild(audioEl.firstChild);
-
-    const candidates = candidateSources(id);
-    candidates.forEach(file => {
-      const src = AUDIO_BASE + encodePathSegment(file);
-      const source = document.createElement('source');
-      source.src = src;
-      source.type = file.toLowerCase().endsWith('.mp3') ? 'audio/mpeg' : 'audio/wav';
-      audioEl.appendChild(source);
-    });
-
-    audioEl.dataset.sourcesReady = '1';
-    return audioEl;
-  }
-
-  // === 播放控制：單擊某卡片的播放鈕 ===
-  function playAudio(id) {
-    // 暫停全站其它音檔
-    document.querySelectorAll('audio.audio-player').forEach(a => {
-      a.pause();
-      a.currentTime = 0;
-    });
-
-    const audio = ensureAudioSources(id);
-    if (!audio) {
-      alert('找不到對應的 audio 元件：' + id);
-      return;
-    }
-
-    // 嘗試載入並播放；若所有來源 404，onerror 會回報
-    audio.load();
-    const playPromise = audio.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        alert('音檔載入失敗，請確認 interview 資料夾內檔名是否存在：\n' +
-          candidateSources(id).map(s => ' - ' + s).join('\n'));
-      });
-    }
-  }
-
-  // === 你的原始資料結構（保留）===
-  const phrases = [
-    {
-      id: "phrase-tech-stack",
-      japanese: "私は主にJavaとSpring Bootを用いたマイクロサービス開発に携わってきました。",
-      translation: "我主要從事使用Java和Spring Boot的微服務開發。",
-      romaji: "Watashi wa omo ni Java to Spring Boot o mochiita maikuro sābisu kaihatsu ni tazusawatte kimashita。",
-      // 原本 audio 欄位保留但不使用，統一走對照表/自動 fallback
-    },
-    {
-      id: "phrase-db-opt",
-      japanese: "前職では、データベースのクエリ最適化とインデックス設計を担当しました。",
-      translation: "在前一份工作，我負責資料庫查詢優化和索引設計。",
-      romaji: "Zenshoku de wa, dētabēsu no kueri saitekika to indekkusu sekkei o tantou shimashita。"
-    },
-    {
-      id: "phrase-agile",
-      japanese: "アジャイル開発手法（スクラム）を取り入れ、開発サイクルを短縮しました。",
-      translation: "我們採用了敏捷開發方法（Scrum），縮短了開發週期。",
-      romaji: "Ajairu kaihatsu shuhō (Sukuramu) o toriire, kaihatsu saikuru o tanshuku shimashita。"
-    },
-    {
-      id: "phrase-testing",
-      japanese: "ユニットテストのコードカバレッジを90%以上に保つよう努めました。",
-      translation: "我努力將單元測試的程式碼覆蓋率維持在90%以上。",
-      romaji: "Yunitto tesuto no kōdo kabarejji o 90-pāsento ijou ni tamotsu you tsutomemashita。"
-    },
-    {
-      id: "phrase-issue",
-      japanese: "この問題は、非同期処理を導入することで解決できると考えます。",
-      translation: "我認為這個問題可以通過導入非同步處理來解決。",
-      romaji: "Kono mondai wa, hishiki shori o dounyuu suru koto de kaiketsu dekiru to kangaemasu。"
-    },
-    {
-      id: "phrase-contribution",
-      japanese: "私はオープンソースへの貢献も積極的に行っております。",
-      translation: "我也積極參與開源社群的貢獻。",
-      romaji: "Watashi wa ōpun sōsu e no kouken mo sekkyokuteki ni okonatte orimasu。"
-    }
-  ];
-
-  const questions = [
-    {
-      id: "q-challenge",
-      japanese: "技術的に最も困難だった課題とその解決策を教えてください。",
-      translation: "請告訴我您遇過最具挑戰性的技術問題及其解決方案。",
-      romaji: "Gijutsuteki ni mottomo konnan datta kadai to sono kaiketsusaku o oshiete kudasai。"
-    },
-    {
-      id: "q-strength",
-      japanese: "エンジニアとしてのあなたの強みは何ですか。",
-      translation: "身為工程師，您的優勢是什麼？",
-      romaji: "Enjinia to shite no anata no tsuyomi wa nan desu ka。"
-    },
-    {
-      id: "q-future",
-      japanese: "今後、どのような技術を習得し、キャリアを築きたいですか。",
-      translation: "未來您想掌握什麼技術，並建立怎樣的職涯？",
-      romaji: "Kongo, dono you na gijutsu o shūtoku shi, kyaria o kizukitai desu ka。"
-    },
-    {
-      id: "q-teamwork",
-      japanese: "チーム開発で意見が対立した際、どのように対応しますか。",
-      translation: "在團隊開發中意見相左時，您會如何應對？",
-      romaji: "Chīmu kaihatsu de iken ga tairitsu shita sai, dono you ni taiou shimasu ka。"
-    },
-    {
-      id: "q-ask",
-      japanese: "弊社に対して何か質問はありますか。",
-      translation: "您對我們公司有任何問題想問嗎？",
-      romaji: "Heisha ni taishite nanika shitsumon wa arimasu ka。"
-    }
-  ];
-
-  // === 產生卡片（phrases）===
-  const phrasesContainer = document.getElementById('phrases-container');
-  phrases.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'card bg-blue-50 border-blue-200 text-blue-800 rounded-xl p-5 border shadow-sm flex flex-col justify-between';
-    card.innerHTML = `
-      <div>
-        <p class="font-medium text-lg mb-1">${item.japanese}</p>
-        <p class="text-gray-500 text-sm italic mb-2">${item.romaji}</p>
-        <p class="text-gray-700 text-base mb-4 pt-2 border-t border-gray-200">${item.translation}</p>
-      </div>
-      <div class="flex items-center space-x-3 mt-2">
-        <button onclick="playAudio('${item.id}')" class="px-4 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition duration-300 shadow-md text-sm font-semibold flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
-          </svg>
-          播放
-        </button>
-        <audio id="audio-${item.id}" class="audio-player" preload="none" controls></audio>
-      </div>
-    `;
-    phrasesContainer.appendChild(card);
-  });
-
-  // === 產生卡片（questions）===
-  const questionsContainer = document.getElementById('questions-container');
-  questions.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'card bg-green-50 border-green-200 text-green-800 rounded-xl p-5 border shadow-sm flex flex-col justify-between';
-    card.innerHTML = `
-      <div>
-        <p class="font-medium text-lg mb-1">${item.japanese}</p>
-        <p class="text-gray-500 text-sm italic mb-2">${item.romaji}</p>
-        <p class="text-gray-700 text-base mb-4 pt-2 border-t border-gray-200">${item.translation}</p>
-      </div>
-      <div class="flex items-center space-x-3 mt-2">
-        <button onclick="playAudio('${item.id}')" class="px-4 py-2 bg-teal-600 text-white rounded-full hover:bg-teal-700 transition duration-300 shadow-md text-sm font-semibold flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
-          </svg>
-          播放
-        </button>
-        <audio id="audio-${item.id}" class="audio-player" preload="none" controls></audio>
-      </div>
-    `;
-    questionsContainer.appendChild(card);
-  });
-
-  // 將 playAudio 暴露到全域（給 HTML onclick 使用）
-  window.playAudio = playAudio;
-</script>
-
+<body id="top" data-tone="day">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" aria-label="CTSS 首頁"><svg viewBox="170 280 1620 705" aria-hidden="true"><g fill="currentColor"><path d="M673 496C790 410 880 341 957 351L1392 354C1470 376 1524 455 1501 575 1475 660 1410 738 1284 748L180 736C290 640 440 592 630 602H1300C1330 596 1358 568 1350 529 1335 508 1300 495 1250 497Z"/><path d="M616 833 1778 831C1708 912 1630 960 1553 977L800 975C745 970 685 922 616 833Z"/></g><rect x="1022" y="288" width="117" height="523" rx="37" fill="#f60"/></svg><span>CTSS</span></a>
+<nav aria-label="主選單"><ul>
+<li><a href="index.html#recruit">職缺</a></li>
+<li><a href="index.html#wards">23 區</a></li>
+<li><a href="index.html#process">應徵流程</a></li>
+<li><a href="index.html#visa">簽證與永住</a></li>
+<li><a href="index.html#prepare" aria-current="true">準備工具</a></li>
+<li><a href="index.html#faq">常見問題</a></li>
+</ul></nav>
+<div class="clock" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="face" cx="50" cy="50" r="46"/><path class="tick" d="M50 9v12" transform="rotate(0 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(30 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(60 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(90 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(120 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(150 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(180 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(210 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(240 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(270 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(300 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(330 50 50)"/><path class="hh" d="M50 54V28"/><path class="mm" d="M50 56V17"/><circle class="pin" cx="50" cy="50" r="6"/></svg><span class="num">05:30</span></div>
+<a class="btn small" href="index.html#contact" data-track="CTA|click|header_contact">聯絡我們</a>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<main id="main">
+<section class="sub-hero night" data-view="interview" data-tone-sec="night"><div class="stage" style="background-image:url(assets/img/sub-interview.webp)"></div><div class="wrap"><h1>先聽，再開口。</h1><p class="lead">日文工程師面試的 5 個常見問題、6 句技術說明，和一段 40 秒自我介紹。</p></div></section>
+<section class="sec" data-tone-sec="day" data-bar="solid"><div class="wrap">
+<div class="jobs-head"><h2>面試官會這樣問</h2><label class="toggle"><input type="checkbox" id="romaji"><span>顯示羅馬拼音</span></label></div>
+<ul class="talks"><li class="talk"><button class="play" type="button" data-src="interview/q-strength.wav" aria-label="播放：エンジニアとしてのあなたの強みは何ですか。" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div><p class="jp" lang="ja">エンジニアとしてのあなたの強みは何ですか。</p><p>身為工程師，您的優勢是什麼？</p><p class="fine romaji" lang="ja-Latn">Enjinia to shite no anata no tsuyomi wa nan desu ka.</p><div class="prog" aria-hidden="true"><i></i></div></div></li>
+<li class="talk"><button class="play" type="button" data-src="interview/q-challenge.wav" aria-label="播放：技術的に最も困難だった課題とその解決策を教えてください。" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div><p class="jp" lang="ja">技術的に最も困難だった課題とその解決策を教えてください。</p><p>請告訴我您遇過最具挑戰性的技術問題及其解決方案。</p><p class="fine romaji" lang="ja-Latn">Gijutsuteki ni mottomo konnan datta kadai to sono kaiketsusaku o oshiete kudasai.</p><div class="prog" aria-hidden="true"><i></i></div></div></li>
+<li class="talk"><button class="play" type="button" data-src="interview/q-future.wav" aria-label="播放：今後、どのような技術を習得し、キャリアを築きたいですか。" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div><p class="jp" lang="ja">今後、どのような技術を習得し、キャリアを築きたいですか。</p><p>未來您想掌握什麼技術，並建立怎樣的職涯？</p><p class="fine romaji" lang="ja-Latn">Kongo, dono you na gijutsu o shūtoku shi, kyaria o kizukitai desu ka.</p><div class="prog" aria-hidden="true"><i></i></div></div></li>
+<li class="talk"><button class="play" type="button" data-src="interview/q-teamwork.wav" aria-label="播放：チーム開発で意見が対立した際、どのように対応しますか。" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div><p class="jp" lang="ja">チーム開発で意見が対立した際、どのように対応しますか。</p><p>在團隊開發中意見相左時，您會如何應對？</p><p class="fine romaji" lang="ja-Latn">Chīmu kaihatsu de iken ga tairitsu shita sai, dono you ni taiou shimasu ka.</p><div class="prog" aria-hidden="true"><i></i></div></div></li>
+<li class="talk"><button class="play" type="button" data-src="interview/q-ask.wav" aria-label="播放：弊社に対して何か質問はありますか。" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div><p class="jp" lang="ja">弊社に対して何か質問はありますか。</p><p>您對我們公司有任何問題想問嗎？</p><p class="fine romaji" lang="ja-Latn">Heisha ni taishite nanika shitsumon wa arimasu ka.</p><div class="prog" aria-hidden="true"><i></i></div></div></li></ul></div></section>
+<section class="sec alt" data-tone-sec="day" data-bar="solid"><div class="wrap"><h2>你可以這樣說明技術</h2><ul class="talks"><li class="talk"><button class="play" type="button" data-src="interview/phrase-tech-stack.wav" aria-label="播放：私は主にJavaとSpring Bootを用いたマイクロサービス開発に携わってきました。" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div><p class="jp" lang="ja">私は主にJavaとSpring Bootを用いたマイクロサービス開発に携わってきました。</p><p>我主要從事使用 Java 和 Spring Boot 的微服務開發。</p><p class="fine romaji" lang="ja-Latn">Watashi wa omo ni Java to Spring Boot o mochiita maikuro sābisu kaihatsu ni tazusawatte kimashita.</p><div class="prog" aria-hidden="true"><i></i></div></div></li>
+<li class="talk"><button class="play" type="button" data-src="interview/phrase-db-opt.wav" aria-label="播放：前職では、データベースのクエリ最適化とインデックス設計を担当しました。" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div><p class="jp" lang="ja">前職では、データベースのクエリ最適化とインデックス設計を担当しました。</p><p>在前一份工作，我負責資料庫查詢優化和索引設計。</p><p class="fine romaji" lang="ja-Latn">Zenshoku de wa, dētabēsu no kueri saitekika to indekkusu sekkei o tantou shimashita.</p><div class="prog" aria-hidden="true"><i></i></div></div></li>
+<li class="talk"><button class="play" type="button" data-src="interview/phrase-agile.wav" aria-label="播放：アジャイル開発手法（スクラム）を取り入れ、開発サイクルを短縮しました。" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div><p class="jp" lang="ja">アジャイル開発手法（スクラム）を取り入れ、開発サイクルを短縮しました。</p><p>我們採用了敏捷開發方法（Scrum），縮短了開發週期。</p><p class="fine romaji" lang="ja-Latn">Ajairu kaihatsu shuhō (Sukuramu) o toriire, kaihatsu saikuru o tanshuku shimashita.</p><div class="prog" aria-hidden="true"><i></i></div></div></li>
+<li class="talk"><button class="play" type="button" data-src="interview/phrase-testing.wav" aria-label="播放：ユニットテストのコードカバレッジを90%以上に保つよう努めました。" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div><p class="jp" lang="ja">ユニットテストのコードカバレッジを90%以上に保つよう努めました。</p><p>我努力將單元測試的程式碼覆蓋率維持在 90% 以上。</p><p class="fine romaji" lang="ja-Latn">Yunitto tesuto no kōdo kabarejji o 90-pāsento ijou ni tamotsu you tsutomemashita.</p><div class="prog" aria-hidden="true"><i></i></div></div></li>
+<li class="talk"><button class="play" type="button" data-src="interview/phrase-issue.wav" aria-label="播放：この問題は、非同期処理を導入することで解決できると考えます。" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div><p class="jp" lang="ja">この問題は、非同期処理を導入することで解決できると考えます。</p><p>我認為這個問題可以透過導入非同步處理來解決。</p><p class="fine romaji" lang="ja-Latn">Kono mondai wa, hidouki shori o dounyuu suru koto de kaiketsu dekiru to kangaemasu.</p><div class="prog" aria-hidden="true"><i></i></div></div></li>
+<li class="talk"><button class="play" type="button" data-src="interview/phrase-contribution.wav" aria-label="播放：私はオープンソースへの貢献も積極的に行っております。" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div><p class="jp" lang="ja">私はオープンソースへの貢献も積極的に行っております。</p><p>我也積極參與開源社群的貢獻。</p><p class="fine romaji" lang="ja-Latn">Watashi wa ōpun sōsu e no kouken mo sekkyokuteki ni okonatte orimasu.</p><div class="prog" aria-hidden="true"><i></i></div></div></li></ul></div></section>
+<section class="sec dark" data-tone-sec="night" data-bar="solid"><div class="wrap split"><div><h2>40 秒，<br>介紹完自己</h2><div class="say" style="margin-top:2rem"><button class="play big-play" type="button" data-src="interview/%E8%BB%9F%E9%AB%94%E5%B7%A5%E7%A8%8B%E5%B8%AB%E5%B0%88%E6%A5%AD%E8%87%AA%E6%88%91%E4%BB%8B%E7%B4%B9%E6%A8%A1%E6%9D%BF.wav" aria-label="播放自我介紹範本" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div style="flex:1"><p>聽一遍完整範本</p><div class="prog" aria-hidden="true"><i></i></div></div></div></div>
+<ol class="intro" lang="ja"><li><b>あいさつ</b>本日はお忙しい中、面接の機会をいただき、誠にありがとうございます。〇〇と申します。前職では〇年間、主に<mark>クラウド環境におけるバックエンド開発</mark>を担当してまいりました。</li><li><b>強みと実績</b>技術スタックとしては、<mark>PythonとDjangoを用いたAPI設計・実装</mark>に強みがあり、特にパフォーマンス改善のプロジェクトにおいて、データベースのクエリ最適化により<mark>応答時間を25%短縮</mark>した実績がございます。</li><li><b>志望動機</b>貴社が取り組まれている「AIを活用した〇〇システム」に強い魅力を感じており、これまでの経験で培った設計力と問題解決能力を活かし、即戦力として、貴社のプロジェクトに貢献したいと考えております。</li><li><b>結び</b>未熟な部分もございますが、新しい技術に対しても積極的に学び、貴社のチームの一員として成長していきたい所存です。どうぞよろしくお願いいたします。</li></ol></div></section>
+<section class="sec" data-tone-sec="day" data-bar="solid"><div class="wrap next"><h2>想有人陪練？</h2><div class="cta"><a class="btn" href="career-support.html">預約面試訓練 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="index.html#recruit">查看職缺</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><a class="logo" href="index.html"><svg viewBox="170 280 1620 705" aria-hidden="true"><g fill="currentColor"><path d="M673 496C790 410 880 341 957 351L1392 354C1470 376 1524 455 1501 575 1475 660 1410 738 1284 748L180 736C290 640 440 592 630 602H1300C1330 596 1358 568 1350 529 1335 508 1300 495 1250 497Z"/><path d="M616 833 1778 831C1708 912 1630 960 1553 977L800 975C745 970 685 922 616 833Z"/></g><rect x="1022" y="288" width="117" height="523" rx="37" fill="#f60"/></svg><span lang="ja">株式会社中信システムズ</span></a></div>
+<ul>
+<li><a href="index.html#recruit">招募職缺</a></li><li><a href="culture.html">工程師文化</a></li><li><a href="interview.html">日文面試</a></li><li><a href="resume.html">履歷指南</a></li><li><a href="career-support.html">顧問式訓練</a></li><li><a href="http://www.ctss.co.jp/personal.html">隱私權政策</a></li>
+</ul>
+<p class="fine">© <span id="year">2026</span> <span lang="ja">株式会社中信システムズ</span>・Powered by <a href="https://noravect.com/about/">諾瓦爾工作室</a><br>地圖區界：國土交通省<a href="https://nlftp.mlit.go.jp/ksj/">國土數值情報（行政區域）</a>，經加工。建築高度經誇張，街廓為示意。</p>
+</div></footer>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/pages.js"></script>
 </body>
 </html>

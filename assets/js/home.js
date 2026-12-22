@@ -11,7 +11,7 @@ const VIEWS = {
   direct: { pos: [-3, 5.2, 13], look: [0.6, 0.2, -1], fov: 34, hour: 8.5, sy: 0.12 },
   wards: { pos: [2, 29, 23], look: [0.6, 0, 1.4], fov: 37, hour: 10.5, sx: 0.17, sy: 0.05 },
   work: { pos: [6, 1.9, 9.5], look: [0.4, 1.85, 1], fov: 36, hour: 18.4, sx: 0.2, sy: -0.14 },
-  contact: { pos: [9.6, 1.5, 2.4], look: [2.5, 1.95, 0.6], fov: 38, hour: 22.5, sy: -0.08 },
+  contact: { pos: [9.6, 1.5, 2.4], look: [2.5, 2.2, 0.6], fov: 38, hour: 22.5, sy: -0.08 },
 };
 const FLIGHT = [[-60, 7, 34], [-24, 9, 20], [-6, 6.5, 17], [3.6, 0.2, 15.6]];
 
@@ -53,7 +53,7 @@ const lineSec = $('.line');
 stopLinks.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); const r = lineSec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + ((r.height - innerHeight) * i) / 5, behavior: reduced ? 'auto' : 'smooth' }); }));
 
 /* ---------- 23 區 ---------- */
-const wardsSec = $('.wards'), wardSign = $('.wards .sign'), pin = $('.pin'), range = $('#sun'), sunOut = $('#sun-out');
+const wardsSec = $('.wards'), wardSign = $('.wards .sign'), pin = $('.wards .pin'), range = $('#sun'), sunOut = $('#sun-out');
 const wardBtns = $$('.wardlist button');
 let ward = -1, hover = -1, userHour = null, touring = !reduced, tourT = 0;
 const TOUR = [0, 3, 12, 2, 7, 8, 15, 6];
@@ -153,6 +153,7 @@ function sync() {
   if (!inWards) { tokyo.resetOrbit(); if (tokyo.ward >= 0) tokyo.setWard(-1); } else if (ward >= 0 && tokyo.ward !== ward) tokyo.setWard(ward);
   covered = solids.some((e) => { const r = e.getBoundingClientRect(); return r.top <= 0 && r.bottom >= vh; });
   run();
+  if (!tokyo.running) setClock(hourNow);
 }
 let covered = false, painted = '';
 /* 無 WebGL：以預先算繪的畫面代替 */
@@ -179,6 +180,9 @@ addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && tokyo 
 const wave = $('.wave');
 wave.innerHTML = Array.from({ length: 44 }, (_, i) => `<i style="--v:${Math.round(18 + 82 * Math.abs(Math.sin(i * 0.53) * Math.cos(i * 0.21 + 0.6)))}"></i>`).join('');
 player($('.say .play'), 'interview/q-strength.wav', (p) => [...wave.children].forEach((b, i) => b.classList.toggle('on', p > 0 && i / 44 <= p)));
+
+/* ---------- 合作連結：預選表單主旨 ---------- */
+$$('[data-pick]').forEach((l) => l.addEventListener('click', () => { $(`input[name=subject][value=${l.dataset.pick}]`).checked = true; }));
 
 /* ---------- 啟動 ---------- */
 setWard(0);
