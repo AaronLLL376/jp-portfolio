@@ -18,24 +18,46 @@ export function setClock(h) {
 }
 
 /* 選單 */
-const burger = $('.burger'), nav = $('.top nav');
+const burger = $('.burger'), nav = $('.top nav'), has = $('.top .has'), hasBtn = $('.top .has > button');
+const drop = (o) => { has.classList.toggle('open', o); hasBtn.setAttribute('aria-expanded', o); };
 const menu = (o) => { nav.classList.toggle('open', o); document.documentElement.classList.toggle('menu-open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? '關閉選單' : '開啟選單'); };
 burger?.addEventListener('click', () => menu(!nav.classList.contains('open')));
-nav?.addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav?.classList.contains('open')) { menu(false); burger.focus(); } });
+nav?.addEventListener('click', (e) => { if (e.target.closest('a')) { menu(false); drop(false); } });
+if (has) {
+  hasBtn.addEventListener('click', () => drop(!has.classList.contains('open')));
+  has.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !nav.classList.contains('open')) drop(true); });
+  has.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') drop(false); });
+  has.addEventListener('focusout', (e) => { if (!has.contains(e.relatedTarget)) drop(false); });
+  document.addEventListener('pointerdown', (e) => { if (!has.contains(e.target)) drop(false); });
+}
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (has?.classList.contains('open')) { drop(false); hasBtn.focus(); } else if (nav?.classList.contains('open')) { menu(false); burger.focus(); }
+});
+/* 目前看到哪一段 */
+const spy = $$('.top nav a[href^="#"]').map((a) => ({ a, el: $(a.getAttribute('href')) })).filter((s) => s.el);
+const prep = $('#prepare');
+function spyNav() {
+  if (!spy.length) return;
+  const at = innerHeight * 0.4; let cur = null, best = -1e9;
+  for (const s of [...spy, { a: hasBtn, el: prep }, { a: null, el: $('#daily') }, { a: null, el: $('#contact') }]) { const t = s.el?.getBoundingClientRect().top; if (t <= at && t > best) { best = t; cur = s; } }
+  const on = cur && cur.el.id === 'daily' ? spy.find((s) => s.el.id === 'services').a : cur?.a;
+  spy.forEach((s) => (s.a === on ? s.a.setAttribute('aria-current', 'true') : s.a.removeAttribute('aria-current')));
+  hasBtn.classList.toggle('cur', on === hasBtn);
+}
+addEventListener('scroll', spyNav, { passive: true });
+spyNav();
 
 /* 進場 */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.25 });
 $$('[data-in]').forEach((e) => io.observe(e));
 
-/* 頁首底色與深淺：依目前落在頁首下方的區塊 */
-const top = $('.top'), secs = $$('[data-tone-sec]');
+/* 依目前落在頁首下方的區塊切換深淺（供 3D 區塊的文字使用） */
+const secs = $$('[data-tone-sec]');
 export function headerTone() {
-  const y = 38; let cur = secs[0];
-  for (const s of secs) if (s.getBoundingClientRect().top <= y) cur = s;
-  if (!cur) return;
-  document.body.dataset.tone = cur.dataset.toneNow || cur.dataset.toneSec;
-  top.classList.toggle('solid', cur.dataset.bar === 'solid' || (cur.classList.contains('sub-hero') && scrollY > 80));
+  let cur = secs[0];
+  for (const s of secs) if (s.getBoundingClientRect().top <= 38) cur = s;
+  if (cur) document.body.dataset.tone = cur.dataset.toneNow || cur.dataset.toneSec;
 }
 addEventListener('scroll', headerTone, { passive: true });
 headerTone();
@@ -99,7 +121,6 @@ const SUB = {
   culture: { pos: [6.4, 1.7, 3.2], look: [1.8, 0.85, 0.4], fov: 40, hour: 9.5, sx: 0.16 },
   interview: { pos: [-1.2, 1.8, 5.2], look: [-3.6, 0.95, 0.2], fov: 38, hour: 17.3, sx: 0.16 },
   resume: { pos: [10.4, 2.4, -6.4], look: [4.6, 1.5, -1.6], fov: 40, hour: 6.6, sx: 0.14 },
-  support: { pos: [3.4, 1.15, 6.6], look: [0.4, 1.05, 3], fov: 40, hour: 18.6, sx: 0.18 },
 };
 const sub = $('.sub-hero[data-view]');
 if (sub) {

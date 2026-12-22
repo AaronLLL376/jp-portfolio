@@ -181,6 +181,27 @@ const wave = $('.wave');
 wave.innerHTML = Array.from({ length: 44 }, (_, i) => `<i style="--v:${Math.round(18 + 82 * Math.abs(Math.sin(i * 0.53) * Math.cos(i * 0.21 + 0.6)))}"></i>`).join('');
 player($('.say .play'), 'interview/q-strength.wav', (p) => [...wave.children].forEach((b, i) => b.classList.toggle('on', p > 0 && i / 44 <= p)));
 
+/* ---------- 高度專門職積分試算（技術類，五個基本項目） ---------- */
+const calc = $('#hsp');
+if (calc) {
+  const v = (n) => +$(`[name=${n}]`, calc).value, svcs = $$('.svc');
+  const pay = (y, age) => { const t = [[1000, 40, 99], [900, 35, 99], [800, 30, 99], [700, 25, 39], [600, 20, 39], [500, 15, 34], [400, 10, 29]]; return t.find(([m, , a]) => y >= m && age <= a)?.[1] ?? 0; };
+  const upd = () => {
+    const age = v('age'), y = v('income');
+    const parts = { age: age <= 29 ? 15 : age <= 34 ? 10 : age <= 39 ? 5 : 0, edu: v('edu'), exp: v('exp'), income: pay(y, age), jp: v('jp') };
+    const sum = Object.values(parts).reduce((a, b) => a + b, 0);
+    for (const k in parts) $(`[data-pt=${k}]`, calc).textContent = `+${parts[k]}`;
+    $('#income-out').textContent = `${y} 萬日圓`;
+    $('.sum b', calc).textContent = sum;
+    $('.meter i', calc).style.width = `${Math.min(100, sum)}%`;
+    const row = sum >= 80 ? 0 : sum >= 70 ? 1 : 2;
+    $('.verdict', calc).innerHTML = row === 2 ? `<strong>原則 10 年</strong>再 ${70 - sum} 分，就能縮短到約 3 年。` : row ? `<strong>約 3 年</strong>再 ${80 - sum} 分，就能縮短到約 1 年。` : '<strong>約 1 年</strong>已達 80 分以上的最快路線。';
+    svcs.forEach((s, i) => s.classList.toggle('me', i === row));
+  };
+  calc.addEventListener('input', upd); upd();
+  calc.addEventListener('change', () => track('Visa', 'hsp_calc', $('.sum b', calc).textContent));
+}
+
 /* ---------- 合作連結：預選表單主旨 ---------- */
 $$('[data-pick]').forEach((l) => l.addEventListener('click', () => { $(`input[name=subject][value=${l.dataset.pick}]`).checked = true; }));
 

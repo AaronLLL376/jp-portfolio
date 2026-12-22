@@ -24,25 +24,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="preload" as="image" href="assets/img/sub-culture.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/pages.css?v=3">
 </head>
 <body id="top" data-tone="day">
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="CTSS 首頁"><svg viewBox="170 280 1620 705" aria-hidden="true"><g fill="currentColor"><path d="M673 496C790 410 880 341 957 351L1392 354C1470 376 1524 455 1501 575 1475 660 1410 738 1284 748L180 736C290 640 440 592 630 602H1300C1330 596 1358 568 1350 529 1335 508 1300 495 1250 497Z"/><path d="M616 833 1778 831C1708 912 1630 960 1553 977L800 975C745 970 685 922 616 833Z"/></g><rect x="1022" y="288" width="117" height="523" rx="37" fill="#f60"/></svg><span>CTSS</span></a>
-<nav aria-label="主選單"><ul>
-<li><a href="index.html#recruit">職缺</a></li>
-<li><a href="index.html#wards">23 區</a></li>
-<li><a href="index.html#process">應徵流程</a></li>
-<li><a href="index.html#visa">簽證與永住</a></li>
-<li><a href="index.html#prepare" aria-current="true">準備工具</a></li>
-<li><a href="index.html#faq">常見問題</a></li>
+<nav aria-label="主選單" id="nav"><ul>
+<li><a href="index.html#recruit">職缺與薪資<small>Java、C#、Salesforce</small></a></li>
+<li><a href="index.html#process">面試流程<small>六個階段，約 8–12 週</small></a></li>
+<li><a href="index.html#services">專案與技術<small>你會做的系統與工作方式</small></a></li>
+<li class="has"><button type="button" aria-expanded="false" aria-controls="prep-menu" class="cur">應徵準備<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><ul class="drop" id="prep-menu">
+<li><a href="resume.html">日文履歷怎麼寫<small>履歴書與職務経歴書，附寫法對照</small></a></li>
+<li><a href="interview.html">日文面試練習<small>11 句考題與句型，附音檔</small></a></li>
+<li><a href="culture.html" aria-current="page">日本團隊怎麼開發<small>報連相、文件與審核流程</small></a></li>
+</ul></li>
+<li><a href="index.html#visa">簽證與永住<small>試算積分，看永住要多久</small></a></li>
+<li><a href="index.html#faq">常見問題<small>日文門檻、面試、簽證</small></a></li>
 </ul></nav>
 <div class="clock" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="face" cx="50" cy="50" r="46"/><path class="tick" d="M50 9v12" transform="rotate(0 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(30 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(60 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(90 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(120 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(150 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(180 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(210 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(240 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(270 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(300 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(330 50 50)"/><path class="hh" d="M50 54V28"/><path class="mm" d="M50 56V17"/><circle class="pin" cx="50" cy="50" r="6"/></svg><span class="num">05:30</span></div>
-<a class="btn small" href="index.html#contact" data-track="CTA|click|header_contact">聯絡我們</a>
-<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false"><i></i><i></i></button>
+<a class="btn small" href="index.html#contact" data-track="CTA|click|header_contact">應徵／詢問</a>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span>選單</span><i></i><i></i></button>
 </div></header>
 <main id="main">
 <section class="sub-hero day" data-view="culture" data-tone-sec="day"><div class="stage" style="background-image:url(assets/img/sub-culture.webp)"></div><div class="wrap"><h1><span class="nb">在東京寫程式，</span><span class="nb">每一步都算數。</span></h1><p class="lead">重視文件、承諾與流程。先懂規則，到任第一天就不慌。</p></div></section>
@@ -59,7 +63,7 @@
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="index.html"><svg viewBox="170 280 1620 705" aria-hidden="true"><g fill="currentColor"><path d="M673 496C790 410 880 341 957 351L1392 354C1470 376 1524 455 1501 575 1475 660 1410 738 1284 748L180 736C290 640 440 592 630 602H1300C1330 596 1358 568 1350 529 1335 508 1300 495 1250 497Z"/><path d="M616 833 1778 831C1708 912 1630 960 1553 977L800 975C745 970 685 922 616 833Z"/></g><rect x="1022" y="288" width="117" height="523" rx="37" fill="#f60"/></svg><span lang="ja">株式会社中信システムズ</span></a></div>
 <ul>
-<li><a href="index.html#recruit">招募職缺</a></li><li><a href="culture.html">工程師文化</a></li><li><a href="interview.html">日文面試</a></li><li><a href="resume.html">履歷指南</a></li><li><a href="career-support.html">顧問式訓練</a></li><li><a href="http://www.ctss.co.jp/personal.html">隱私權政策</a></li>
+<li><a href="index.html#recruit">職缺與薪資</a></li><li><a href="resume.html">日文履歷怎麼寫</a></li><li><a href="interview.html">日文面試練習</a></li><li><a href="culture.html">日本團隊怎麼開發</a></li><li><a href="index.html#contact">應徵／詢問</a></li><li><a href="http://www.ctss.co.jp/personal.html">隱私權政策</a></li>
 </ul>
 <p class="fine">© <span id="year">2026</span> <span lang="ja">株式会社中信システムズ</span>・Powered by <a href="https://noravect.com/about/">諾瓦爾工作室</a><br>地圖區界：國土交通省<a href="https://nlftp.mlit.go.jp/ksj/">國土數值情報（行政區域）</a>，經加工。建築高度經誇張，街廓為示意。</p>
 </div></footer>

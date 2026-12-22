@@ -31,14 +31,3 @@ q?.addEventListener('input', () => {
   $$('.gloss > div').forEach((d) => { const ok = d.textContent.toLowerCase().includes(k); d.hidden = !ok; n += ok; });
   $('.none').hidden = n > 0;
 });
-
-/* 申請表：依服務顯示欄位，未選的欄位不送出 */
-const f = $('#apply');
-if (f) {
-  const upd = () => {
-    const v = $('input[name=service_type]:checked', f)?.value;
-    $$('.grp', f).forEach((g) => { const on = g.dataset.for === v; g.hidden = !on; $$('input, select', g).forEach((i) => { i.disabled = !on; if ('req' in i.dataset) i.required = on; }); });
-  };
-  f.addEventListener('change', upd); upd();
-  $$('[data-pick]').forEach((a) => a.addEventListener('click', () => { $(`input[value=${a.dataset.pick}]`, f).checked = true; upd(); }));
-}
