@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 <link rel="preload" as="image" href="assets/img/scene-hero.webp" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"株式会社中信システムズ","alternateName":"CTSS","url":"https://ctssjpit.site/","logo":"https://ctssjpit.site/jp-portfolio/assets/img/jp-consultant/zhongxin-log.png","description":"日本軟體開發公司，直接聘僱台灣工程師為日本正社員，非仲介、非派遣。","contactPoint":[{"@type":"ContactPoint","contactType":"recruiting","email":"aaron.liao@ctss.co.jp","areaServed":"TW","availableLanguage":["zh-Hant","ja","en"]}],"sameAs":["https://info.gbiz.go.jp/hojin/ichiran?hojinBango=3020001148668"]}
@@ -32,7 +32,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VXKMN286TH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VXKMN286TH');</script>
 </head>
-<body id="top" data-tone="day">
+<body id="top">
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="#top" aria-label="CTSS 首頁"><svg viewBox="170 280 1620 705" aria-hidden="true"><g fill="currentColor"><path d="M673 496C790 410 880 341 957 351L1392 354C1470 376 1524 455 1501 575 1475 660 1410 738 1284 748L180 736C290 640 440 592 630 602H1300C1330 596 1358 568 1350 529 1335 508 1300 495 1250 497Z"/><path d="M616 833 1778 831C1708 912 1630 960 1553 977L800 975C745 970 685 922 616 833Z"/></g><rect x="1022" y="288" width="117" height="523" rx="37" fill="#f60"/></svg><span>CTSS</span></a>
@@ -48,45 +48,43 @@
 <li><a href="#visa">簽證與永住<small>試算積分，看永住要多久</small></a></li>
 <li><a href="#faq">常見問題<small>日文門檻、面試、簽證</small></a></li>
 </ul></nav>
-<div class="clock" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="face" cx="50" cy="50" r="46"/><path class="tick" d="M50 9v12" transform="rotate(0 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(30 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(60 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(90 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(120 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(150 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(180 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(210 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(240 50 50)"/><path class="tick" d="M50 9v12" transform="rotate(270 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(300 50 50)"/><path class="tick" d="M50 9v7" transform="rotate(330 50 50)"/><path class="hh" d="M50 54V28"/><path class="mm" d="M50 56V17"/><circle class="pin" cx="50" cy="50" r="6"/></svg><span class="num">05:30</span></div>
 <a class="btn small" href="#contact" data-track="CTA|click|header_contact">應徵／詢問</a>
 <button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span>選單</span><i></i><i></i></button>
 </div></header>
 <div class="stage" style="background-image:url(assets/img/scene-hero.webp)" aria-hidden="true"></div>
 <main id="main">
 
-<section class="scene hero" data-scene="hero" data-tone-sec="day"><div class="wrap">
+<section class="scene hero" data-scene="hero"><div class="wrap">
 <h1><span class="nb">把對日本的憧憬，</span><span class="nb">變成日常。</span></h1>
 <p class="lead">你在台灣寫的 Java、C#、Salesforce，到東京一樣用得上。CTSS 是日本的軟體公司，直接聘你當正社員，簽證由公司申請。</p>
 <div class="cta"><a class="btn" href="#recruit" data-track="Hero|click|jobs">查看職缺與薪資 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#process" data-track="Hero|click|process">看面試流程</a></div>
 </div></section>
 
-<section class="scene direct" id="about" data-scene="direct" data-tone-sec="day"><div class="wrap">
-<div class="board" data-in>
+<section class="scene wards" id="wards" data-scene="wards" aria-labelledby="wards-h"><div class="wrap">
+<h2 id="wards-h"><span class="nb">你會在東京</span><br><span class="nb">23 區上班。</span></h2>
+<p class="hint">點選地圖認識各區，拖曳可以旋轉。</p>
+<div class="sign" aria-live="polite"><div class="main"></div><div class="band"></div><p class="note"></p></div>
+<div class="wardlist" role="group" aria-label="選擇一個區"><button type="button" data-name="千代田區" aria-pressed="false">千代田</button><button type="button" data-name="中央區" aria-pressed="false">中央</button><button type="button" data-name="港區" aria-pressed="false">港</button><button type="button" data-name="新宿區" aria-pressed="false">新宿</button><button type="button" data-name="文京區" aria-pressed="false">文京</button><button type="button" data-name="台東區" aria-pressed="false">台東</button><button type="button" data-name="墨田區" aria-pressed="false">墨田</button><button type="button" data-name="江東區" aria-pressed="false">江東</button><button type="button" data-name="品川區" aria-pressed="false">品川</button><button type="button" data-name="目黑區" aria-pressed="false">目黑</button><button type="button" data-name="大田區" aria-pressed="false">大田</button><button type="button" data-name="世田谷區" aria-pressed="false">世田谷</button><button type="button" data-name="澀谷區" aria-pressed="false">澀谷</button><button type="button" data-name="中野區" aria-pressed="false">中野</button><button type="button" data-name="杉並區" aria-pressed="false">杉並</button><button type="button" data-name="豐島區" aria-pressed="false">豐島</button><button type="button" data-name="北區" aria-pressed="false">北</button><button type="button" data-name="荒川區" aria-pressed="false">荒川</button><button type="button" data-name="板橋區" aria-pressed="false">板橋</button><button type="button" data-name="練馬區" aria-pressed="false">練馬</button><button type="button" data-name="足立區" aria-pressed="false">足立</button><button type="button" data-name="葛飾區" aria-pressed="false">葛飾</button><button type="button" data-name="江戶川區" aria-pressed="false">江戶川</button></div>
+<div class="sun"><label for="sun"><span>拖曳看日夜變化</span><output id="sun-out" class="num" for="sun">10:30</output></label><input id="sun" type="range" min="4.5" max="23" step="0.25" value="10.5"></div>
+</div><div class="pin" aria-hidden="true"></div></section>
+
+<section class="solid-sec white" id="about"><div class="wrap">
 <h2><span class="nb">你的合約，</span><span class="nb">直接跟日本公司簽。</span></h2>
 <div class="routes">
 <ol class="route via" style="--n:4"><li>你</li><li class="no">仲介</li><li class="no">派遣公司</li><li>用人企業</li></ol>
-<ol class="route go" style="--n:2"><svg class="run" viewBox="0 0 108 34" aria-hidden="true"><path d="M8 2h82c9 0 16 13 16 24v6H2V8a6 6 0 016-6z" fill="#fff" stroke="#2c3957" stroke-width="4"/><path d="M12 9h14v9H12zM32 9h14v9H32zM52 9h14v9H52zM72 9h12c4 0 8 4 10 9H72z" fill="#2c3957"/><path d="M4 23h100v5H4z" fill="#f60"/></svg><li>你</li><li>CTSS 日本正社員</li></ol>
+<ol class="route go" style="--n:2"><li>你</li><li>CTSS 日本正社員</li></ol>
 </div>
 <p class="lead">雇用你的就是 CTSS，不是仲介，也不是派遣。你可以自己在 <a class="link" href="https://info.gbiz.go.jp/hojin/ichiran?hojinBango=3020001148668">gBizINFO</a> 查公司登記，法人番號 <span class="num">3020001148668</span>。</p>
 <dl class="facts"><div><dt>已入社的台灣工程師</dt><dd class="num">5<small>+</small></dd></div><div><dt>合作的日本企業</dt><dd class="num">45<small>+</small></dd></div><div><dt>在台直聘經驗</dt><dd class="num">3<small>+ 年</small></dd></div><div><dt>持續合作／續任比例</dt><dd class="num">100<small>%</small></dd></div></dl>
-</div>
 </div></section>
 
-<section class="scene wards" id="wards" data-scene="wards" data-tone-sec="day" aria-labelledby="wards-h"><div class="wrap">
-<h2 id="wards-h"><span class="nb">你會在東京</span><br><span class="nb">23 區上班。</span></h2>
-<div class="sign" aria-live="polite"><div class="main"></div><div class="band"></div><p class="note"></p></div>
-<div class="wardlist" role="group" aria-label="選擇一個區"><button type="button" data-name="千代田區" aria-pressed="false">千代田</button><button type="button" data-name="中央區" aria-pressed="false">中央</button><button type="button" data-name="港區" aria-pressed="false">港</button><button type="button" data-name="新宿區" aria-pressed="false">新宿</button><button type="button" data-name="文京區" aria-pressed="false">文京</button><button type="button" data-name="台東區" aria-pressed="false">台東</button><button type="button" data-name="墨田區" aria-pressed="false">墨田</button><button type="button" data-name="江東區" aria-pressed="false">江東</button><button type="button" data-name="品川區" aria-pressed="false">品川</button><button type="button" data-name="目黑區" aria-pressed="false">目黑</button><button type="button" data-name="大田區" aria-pressed="false">大田</button><button type="button" data-name="世田谷區" aria-pressed="false">世田谷</button><button type="button" data-name="澀谷區" aria-pressed="false">澀谷</button><button type="button" data-name="中野區" aria-pressed="false">中野</button><button type="button" data-name="杉並區" aria-pressed="false">杉並</button><button type="button" data-name="豐島區" aria-pressed="false">豐島</button><button type="button" data-name="北區" aria-pressed="false">北</button><button type="button" data-name="荒川區" aria-pressed="false">荒川</button><button type="button" data-name="板橋區" aria-pressed="false">板橋</button><button type="button" data-name="練馬區" aria-pressed="false">練馬</button><button type="button" data-name="足立區" aria-pressed="false">足立</button><button type="button" data-name="葛飾區" aria-pressed="false">葛飾</button><button type="button" data-name="江戶川區" aria-pressed="false">江戶川</button></div>
-<div class="sun"><label for="sun"><span>拖曳，看東京的一天</span><output id="sun-out" class="num" for="sun">10:30</output></label><input id="sun" type="range" min="4.5" max="23" step="0.25" value="10.5"></div>
-</div><div class="pin" aria-hidden="true"></div></section>
-
-<section class="solid-sec" id="recruit" data-tone-sec="day" data-bar="solid"><div class="wrap">
+<section class="solid-sec" id="recruit"><div class="wrap">
 <div class="jobs-head"><h2>開放中的職缺</h2><p class="lead">日文 N2 起，多數職缺以 N1 為準。面試以線上進行。</p></div>
-<div class="dep" data-in>
+<div class="dep">
 <div class="axis" aria-hidden="true"><span></span><span>職缺</span><span>地點</span><span class="scale num"><span>200</span><span>400</span><span>600</span><span>800</span><span>1000</span></span></div>
-<details data-kind="Jobs" open><summary><span class="mark" style="--mk:#d3352b" aria-hidden="true">Java</span><span class="ttl">Java 後端開發工程師</span><span class="plc">東京 23 區</span><span class="pay"><span class="tier" style="--a:280;--b:400"><i></i><b class="num"><em>一般</em><span class="sr">年薪 </span>280–400 萬日圓</b></span><span class="tier senior end" style="--a:560;--b:800"><i></i><b class="num"><em>資深</em><span class="sr">年薪 </span>560–800 萬日圓</b></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+<details data-kind="Jobs" open><summary><span class="mark" style="--mk:#d3352b" aria-hidden="true">Java</span><span class="ttl">Java 後端開發工程師</span><span class="plc">東京 23 區</span><span class="pay"><span class="tier" style="--a:280;--b:400"><i></i><b class="num"><em>一般</em><span class="sr">年薪 </span>280–400 萬日圓</b></span><span class="tier senior end" style="--a:560;--b:800"><i></i><b class="num"><em>資深</em><span class="sr">年薪 </span>560–800 萬日圓</b></span><span class="by">資深依面談經歷給薪</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
 <div class="more"><div><h4>你會做的事</h4><p>負責金融系統的核心後端開發與維護，參與系統設計與性能優化。</p><h4>希望你有</h4><ul class="chips"><li>1 年以上 Java</li><li>Spring Boot、MyBatis</li><li>資料庫設計與 SQL 優化</li><li>大型系統經驗佳</li></ul></div><a class="btn" href="https://www.104.com.tw/job/87pvv?jobsource=n_my104_search" target="_blank" rel="noopener" data-track="Recruit|104_click|Java 後端開發工程師">在 104 應徵 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></details>
-<details data-kind="Jobs"><summary><span class="mark" style="--mk:#7a4cc2" aria-hidden="true">C#</span><span class="ttl">C#/.NET 後端工程師</span><span class="plc">東京 23 區</span><span class="pay"><span class="tier" style="--a:280;--b:400"><i></i><b class="num"><em>一般</em><span class="sr">年薪 </span>280–400 萬日圓</b></span><span class="tier senior end" style="--a:560;--b:800"><i></i><b class="num"><em>資深</em><span class="sr">年薪 </span>560–800 萬日圓</b></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+<details data-kind="Jobs"><summary><span class="mark" style="--mk:#7a4cc2" aria-hidden="true">C#</span><span class="ttl">C#/.NET 後端工程師</span><span class="plc">東京 23 區</span><span class="pay"><span class="tier" style="--a:280;--b:400"><i></i><b class="num"><em>一般</em><span class="sr">年薪 </span>280–400 萬日圓</b></span><span class="tier senior end" style="--a:560;--b:800"><i></i><b class="num"><em>資深</em><span class="sr">年薪 </span>560–800 萬日圓</b></span><span class="by">資深依面談經歷給薪</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
 <div class="more"><div><h4>你會做的事</h4><p>開發與維護製造業相關的 Web 應用程式與內部管理系統。</p><h4>希望你有</h4><ul class="chips"><li>1 年以上 C#/.NET</li><li>ASP.NET Core、Entity Framework</li><li>MS SQL Server</li><li>Vue 或 React 加分</li></ul></div><a class="btn" href="https://www.104.com.tw/job/8857t?jobsource=n_my104_search" target="_blank" rel="noopener" data-track="Recruit|104_click|C#/.NET 後端工程師">在 104 應徵 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></details>
 <details data-kind="Jobs"><summary><span class="mark" style="--mk:#1f8fd6" aria-hidden="true">SF</span><span class="ttl">Salesforce 開發工程師</span><span class="plc">東京，可遠端</span><span class="pay"><span class="tier end" style="--a:600;--b:900"><i></i><b class="num"><span class="sr">年薪 </span>600–900 萬日圓</b></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
 <div class="more"><div><h4>你會做的事</h4><p>負責 Salesforce 平台的客製化開發、Apex、Visualforce／LWC 開發與系統整合。</p><h4>希望你有</h4><ul class="chips"><li>2 年以上 Salesforce</li><li>Apex、SOQL、LWC</li><li>Platform Developer I 認證佳</li><li>金融或保險導入經驗優先</li></ul></div><a class="btn" href="https://www.104.com.tw/job/87ygj?jobsource=n_my104_search" target="_blank" rel="noopener" data-track="Recruit|104_click|Salesforce 開發工程師">在 104 應徵 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></details>
@@ -94,15 +92,12 @@
 <div class="partner"><p>也可以透過 CTSS 接觸合作企業　<strong lang="ja">株式会社共栄ソフト</strong><br>東京、神奈川，Web 與 Salesforce 開發。</p><a class="link" href="#contact" data-track="Partners|click|kyoei">詢問這家公司</a></div>
 </div></section>
 
-<section class="scene line" id="process" data-scene="line" data-tone-sec="day" aria-labelledby="line-h"><div class="pinned"><div class="wrap">
-<h2 id="line-h"><span class="nb">從投履歷到上班，</span><span class="nb">約 8–12 週。</span></h2>
-<div>
-<div class="sign"><div class="main"></div><div class="band"></div><div class="ends"></div><p class="note"></p></div>
-<ol class="stops"><li><a href="#process" aria-label="第 1 站 投遞履歷">投遞履歷</a></li><li><a href="#process" aria-label="第 2 站 線上技術面">線上技術面</a></li><li><a href="#process" aria-label="第 3 站 部長面接">部長面接</a></li><li><a href="#process" aria-label="第 4 站 社長面接">社長面接</a></li><li><a href="#process" aria-label="第 5 站 簽證辦理">簽證辦理</a></li><li><a href="#process" aria-label="第 6 站 到任">到任</a></li></ol>
-</div>
-</div></div></section>
+<section class="solid-sec white" id="process"><div class="wrap">
+<h2><span class="nb">從投履歷到上班，</span><span class="nb">約 8–12 週</span></h2>
+<ol class="steps"><li><h3>投遞履歷</h3><p class="jp" lang="ja">履歴書提出</p><p>送出履歷與職務經歷，由 CTSS 初審。</p><p class="when num">3 個工作天內回覆</p></li><li><h3>線上技術面</h3><p class="jp" lang="ja">オンライン面接</p><p>視訊進行，含筆試或 Live Coding。</p><p class="when num">面試共約 2–4 週</p></li><li><h3>部長面接</h3><p class="jp" lang="ja">部長面接</p><p>聊做過的專案、你的角色與技術判斷。</p></li><li><h3>社長面接</h3><p class="jp" lang="ja">社長面接</p><p>最後一關面談，確認彼此的期待。</p></li><li><h3>簽證辦理</h3><p class="jp" lang="ja">ビザ申請</p><p>由 CTSS 向日本申請，並協助你備妥文件。</p><p class="when num">公司申請</p></li><li><h3>到任</h3><p class="jp" lang="ja">入社</p><p>抵達東京，提供住宿與通勤資訊。</p><p class="when num">全程約 8–12 週</p></li></ol>
+</div></section>
 
-<section class="scene work night" id="services" data-scene="work" data-tone-sec="night"><div class="wrap">
+<section class="solid-sec work" id="services"><div class="wrap">
 <h2>你會參與的專案</h2>
 <p class="lead">CTSS 做的是企業和政府每天在用的系統。以下四個代表案例，帶你看資料怎麼流動、工程師要解決什麼。</p>
 <div class="proj"><article><header><h3>大型呼叫中心系統</h3><span class="done num">已建置 8 家</span></header><p>客戶一打進來，客服畫面就要出現正確的資料。</p><ol class="flow"><li>來電進線</li><li>分派客服</li><li>調出客戶資料</li><li>留下紀錄</li></ol><h4>這類系統的技術課題</h4><ul class="chips"><li>尖峰時段大量進線</li><li>電話與客戶系統整合</li><li>個資權限控管</li></ul></article>
@@ -113,7 +108,7 @@
 <p class="fine">流程與課題為同類系統的典型示意，實際內容依你加入的專案而定。</p></div>
 </div></section>
 
-<section class="solid-sec dusk" id="daily" data-tone-sec="night"><div class="wrap">
+<section class="solid-sec dusk" id="daily"><div class="wrap">
 <h2><span class="nb">進公司後，</span><span class="nb">你會怎麼工作</span></h2>
 <p class="lead">不只接規格寫程式。從需求討論到上線後的調校，你都有機會參與。</p>
 <ol class="stages"><li><h3>上游</h3><p>需求拆解、設計評審</p></li><li><h3>開發</h3><p>實作、Code Review、單元測試</p></li><li><h3>上線前後</h3><p>整合測試、品質與性能優化</p></li></ol>
@@ -123,16 +118,16 @@
 <div><dt>到任支援</dt><dd>簽證由公司申請並追蹤進度，提供住宿與通勤資訊，也協助會議敬語與職場溝通。</dd></div></dl>
 </div></section>
 
-<section class="solid-sec dusk" id="prepare" data-tone-sec="night" data-bar="solid"><div class="wrap">
+<section class="solid-sec" id="prepare"><div class="wrap">
 <h2><span class="nb">應徵前，</span><span class="nb">先準備這三件事</span></h2>
 <div class="windows">
-<article class="win" data-in><h3>聽懂日文面試題</h3><div class="demo"><div class="say"><button class="play" type="button" aria-label="播放面試題音檔" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><p lang="ja">エンジニアとしての<span class="nb">あなたの強みは</span><span class="nb">何ですか。</span></p></div><div class="wave" aria-hidden="true"></div></div><a class="btn ghost small" href="interview.html">日文面試練習</a></article>
-<article class="win" data-in><h3>把成果寫成數字</h3><div class="demo"><div class="shrink"><div><i></i><span>10 秒</span></div><div><i></i><span>0.5 秒</span></div></div><p style="margin-top:1rem">「負責優化查詢」不如讓人看見差距。</p></div><a class="btn ghost small" href="resume.html">日文履歷怎麼寫</a></article>
-<article class="win" data-in><h3>認識日本開發流程</h3><div class="demo"><ol class="gates"><li><svg viewBox="0 0 100 100" style="--i:0" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="6"/><path d="M12 38h76M12 62h76" stroke="currentColor" stroke-width="4"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">承認</text></svg>設計</li><li><svg viewBox="0 0 100 100" style="--i:1" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="6"/><path d="M12 38h76M12 62h76" stroke="currentColor" stroke-width="4"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">承認</text></svg>實作</li><li><svg viewBox="0 0 100 100" style="--i:2" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="6"/><path d="M12 38h76M12 62h76" stroke="currentColor" stroke-width="4"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">承認</text></svg>測試</li><li><svg viewBox="0 0 100 100" style="--i:3" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="6"/><path d="M12 38h76M12 62h76" stroke="currentColor" stroke-width="4"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">承認</text></svg>維運</li></ol></div><a class="btn ghost small" href="culture.html">日本團隊怎麼開發</a></article>
+<article class="win"><h3>聽懂日文面試題</h3><div class="demo"><div class="say"><button class="play" type="button" aria-label="播放面試題音檔" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><p lang="ja">エンジニアとしての<span class="nb">あなたの強みは</span><span class="nb">何ですか。</span></p></div><div class="wave" aria-hidden="true"></div></div><a class="btn ghost small" href="interview.html">日文面試練習</a></article>
+<article class="win"><h3>把成果寫成數字</h3><div class="demo"><div class="shrink"><div><i></i><span>10 秒</span></div><div><i></i><span>0.5 秒</span></div></div><p style="margin-top:1rem">「負責優化查詢」不如讓人看見差距。</p></div><a class="btn ghost small" href="resume.html">日文履歷怎麼寫</a></article>
+<article class="win"><h3>認識日本開發流程</h3><div class="demo"><ol class="gates"><li><svg viewBox="0 0 100 100" style="--i:0" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="6"/><path d="M12 38h76M12 62h76" stroke="currentColor" stroke-width="4"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">承認</text></svg>設計</li><li><svg viewBox="0 0 100 100" style="--i:1" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="6"/><path d="M12 38h76M12 62h76" stroke="currentColor" stroke-width="4"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">承認</text></svg>實作</li><li><svg viewBox="0 0 100 100" style="--i:2" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="6"/><path d="M12 38h76M12 62h76" stroke="currentColor" stroke-width="4"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">承認</text></svg>測試</li><li><svg viewBox="0 0 100 100" style="--i:3" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="6"/><path d="M12 38h76M12 62h76" stroke="currentColor" stroke-width="4"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">承認</text></svg>維運</li></ol></div><a class="btn ghost small" href="culture.html">日本團隊怎麼開發</a></article>
 </div>
 </div></section>
 
-<section class="solid-sec nightfall" id="visa" data-tone-sec="night" data-bar="solid"><div class="wrap">
+<section class="solid-sec nightfall" id="visa"><div class="wrap">
 <h2><span class="nb">想留在日本，</span><span class="nb">永住要多久？</span></h2>
 <p class="lead">高度專門職採積分制，你的年薪、年資和日文都算分。先估一下自己在哪條路線。</p>
 <div class="calc" id="hsp"><div class="in-side"><h3>高度專門職積分試算</h3>
@@ -143,10 +138,10 @@
 <div class="wide"><label for="c-income"><span>預計年薪　<output id="income-out" class="num" for="c-income"></output></span><b class="num" data-pt="income"></b></label><input id="c-income" name="income" type="range" min="300" max="1000" step="20" value="400"></div></div>
 <div class="out-side" aria-live="polite"><p class="sum"><b class="num"></b>分</p><div class="meter num" aria-hidden="true"><i></i><u style="left:70%"><span>70</span></u><u style="left:80%"><span>80</span></u></div><p class="verdict"></p></div></div>
 <p class="fine" style="margin-top:1rem">僅供估算，只計五個基本項目，日本學位、IT 證照等加分未列入。正式配點與認定以<a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener">出入國在留管理廳</a>為準。</p>
-<div class="visa-map has-calc" data-in>
-<div class="svc t1" style="--y:1;--k:#ff6600"><div class="kind"><b>特急</b><span>高度專門職<br>80 分以上</span></div><div class="track"><svg viewBox="0 0 100 32" aria-hidden="true"><path d="M8 2h72c10 0 17 12 18 28H2V8a6 6 0 016-6z" fill="#fff"/><path d="M12 8h12v8H12zM30 8h12v8H30zM48 8h12v8H48zM66 8h10c4 0 7 4 9 8H66z" fill="#141a33"/><path d="M2 21h95v6H2z" fill="#ff6600"/></svg><i></i><u></u><strong>約 1 年</strong></div></div>
-<div class="svc" style="--y:3;--k:#5fb8f0"><div class="kind"><b>快速</b><span>高度專門職<br>70 分以上</span></div><div class="track"><i></i><u></u><svg viewBox="0 0 100 32" aria-hidden="true"><path d="M8 2h72c10 0 17 12 18 28H2V8a6 6 0 016-6z" fill="#fff"/><path d="M12 8h12v8H12zM30 8h12v8H30zM48 8h12v8H48zM66 8h10c4 0 7 4 9 8H66z" fill="#141a33"/><path d="M2 21h95v6H2z" fill="#1f8fd6"/></svg><strong>約 3 年</strong></div></div>
-<div class="svc" style="--y:10;--k:#80c241"><div class="kind"><b>各停</b><span>一般永住<br>其中就勞 5 年</span></div><div class="track far"><i></i><u></u><svg viewBox="0 0 100 32" aria-hidden="true"><path d="M8 2h72c10 0 17 12 18 28H2V8a6 6 0 016-6z" fill="#fff"/><path d="M12 8h12v8H12zM30 8h12v8H30zM48 8h12v8H48zM66 8h10c4 0 7 4 9 8H66z" fill="#141a33"/><path d="M2 21h95v6H2z" fill="#5d9a25"/></svg><strong>原則 10 年</strong></div></div>
+<div class="visa-map has-calc">
+<div class="svc t1" style="--y:1;--k:#ff6600"><div class="kind"><b>特急</b><span>高度專門職<br>80 分以上</span></div><div class="track"><i></i><u></u><strong>約 1 年</strong></div></div>
+<div class="svc" style="--y:3;--k:#5fb8f0"><div class="kind"><b>快速</b><span>高度專門職<br>70 分以上</span></div><div class="track"><i></i><u></u><strong>約 3 年</strong></div></div>
+<div class="svc" style="--y:10;--k:#80c241"><div class="kind"><b>各停</b><span>一般永住<br>其中就勞 5 年</span></div><div class="track far"><i></i><u></u><strong>原則 10 年</strong></div></div>
 <div class="years num" aria-hidden="true"><div><span>抵達日本</span><span>5 年</span><span>10 年</span></div></div>
 </div>
 <div class="folds">
@@ -157,7 +152,7 @@
 <p class="fine" style="margin-top:1.6rem">永住仍須符合納稅、社保與素行等要件，以<a href="https://www.moj.go.jp/isa/">出入國在留管理廳</a>最新公告與個案審查為準。</p>
 </div></section>
 
-<section class="solid-sec deep" id="faq" data-tone-sec="night" data-bar="solid"><div class="wrap">
+<section class="solid-sec" id="faq"><div class="wrap">
 <div class="split"><h2>應徵前，<br>你可能想問</h2><div>
 <details class="fold" open><summary>CTSS 是仲介或派遣嗎？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>都不是。你會和日本的 CTSS 直接簽約，成為正社員，薪資與福利由 CTSS 負責。</p></div></details>
 <details class="fold"><summary>技術面試會考什麼？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div><p>包含筆試或 Live Coding，也會請你說明做過的專案與你的角色。之後再和部門主管面談。</p></div></details>
@@ -175,7 +170,7 @@
 <p class="fine" style="margin-top:1.4rem">學校、訓練機構、企業與社群想合作宣講、講座或履歷工作坊，請在<a href="#contact" data-pick="business">聯絡表單</a>選「業務合作」。</p></div>
 </div></section>
 
-<section class="scene contact night" id="contact" data-scene="contact" data-tone-sec="night"><div class="wrap">
+<section class="solid-sec contact deep" id="contact"><div class="wrap">
 <div><h2><span class="nb">下一站，</span><br><span class="nb">東京。</span></h2>
 <p class="lead">想應徵，或想先問清楚都可以。告訴我們你的技術、年資和日文程度。</p>
 <address><a href="mailto:aaron.liao@ctss.co.jp">aaron.liao@ctss.co.jp</a><a href="tel:044-382-1036" class="num">044-382-1036</a><span lang="ja">神奈川県川崎市川崎区中瀬3丁目20番18-701号</span></address></div>
@@ -198,7 +193,7 @@
 </ul>
 <p class="fine">© <span id="year">2026</span> <span lang="ja">株式会社中信システムズ</span>・Powered by <a href="https://noravect.com/about/">諾瓦爾工作室</a><br>地圖區界：國土交通省<a href="https://nlftp.mlit.go.jp/ksj/">國土數值情報（行政區域）</a>，經加工。建築高度經誇張，街廓為示意。</p>
 </div></footer>
-<script type="module" src="assets/js/site.js"></script>
-<script type="module" src="assets/js/home.js"></script>
+<script type="module" src="assets/js/site.js?v=4"></script>
+<script type="module" src="assets/js/home.js?v=4"></script>
 </body>
 </html>

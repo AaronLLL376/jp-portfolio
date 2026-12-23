@@ -1,5 +1,5 @@
 /** 內頁互動 */
-import { $, $$, player, track } from './site.js';
+import { $, $$, player, track } from './site.js?v=4';
 
 /* 音檔列 */
 $$('.play[data-src]').forEach((b) => {

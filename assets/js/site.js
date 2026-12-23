@@ -1,21 +1,9 @@
-/** 全站共用：頁首、時鐘、進場、表單、事件追蹤、內頁 3D 主視覺 */
+/** 全站共用：選單、表單、播放器、事件追蹤、3D 載入 */
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const lowPower = matchMedia('(max-width: 820px)').matches || (navigator.hardwareConcurrency || 8) <= 4 || !!navigator.connection?.saveData;
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const track = (category, action, label) => { if (typeof window.gtag === 'function') window.gtag('event', action, { event_category: category, event_label: label }); };
-
-/* 車站時鐘 */
-const hh = $('.clock .hh'), mm = $('.clock .mm'), tx = $('.clock span');
-let shown = '';
-export function setClock(h) {
-  if (!hh) return;
-  const m = Math.round(h * 12) * 5, H = Math.floor(m / 60) % 24, M = m % 60;
-  hh.setAttribute('transform', `rotate(${(h % 12) * 30} 50 50)`);
-  mm.setAttribute('transform', `rotate(${(h % 1) * 360} 50 50)`);
-  const t = `${String(H).padStart(2, '0')}:${String(M).padStart(2, '0')}`;
-  if (t !== shown) tx.textContent = shown = t;
-}
 
 /* 選單 */
 const burger = $('.burger'), nav = $('.top nav'), has = $('.top .has'), hasBtn = $('.top .has > button');
@@ -47,20 +35,6 @@ function spyNav() {
 }
 addEventListener('scroll', spyNav, { passive: true });
 spyNav();
-
-/* 進場 */
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.25 });
-$$('[data-in]').forEach((e) => io.observe(e));
-
-/* 依目前落在頁首下方的區塊切換深淺（供 3D 區塊的文字使用） */
-const secs = $$('[data-tone-sec]');
-export function headerTone() {
-  let cur = secs[0];
-  for (const s of secs) if (s.getBoundingClientRect().top <= 38) cur = s;
-  if (cur) document.body.dataset.tone = cur.dataset.toneNow || cur.dataset.toneSec;
-}
-addEventListener('scroll', headerTone, { passive: true });
-headerTone();
 
 /* 表單（Formspree） */
 $$('form[data-ajax]').forEach((form) => {
@@ -115,28 +89,3 @@ export async function mountTokyo(stage, opts = {}) {
   } catch (err) { console.warn('3D 場景無法載入，改用靜態畫面', err); stage.querySelector('canvas')?.remove(); return null; }
 }
 export const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1200 }) : setTimeout(f, 200));
-
-/* 內頁主視覺 */
-const SUB = {
-  culture: { pos: [6.4, 1.7, 3.2], look: [1.8, 0.85, 0.4], fov: 40, hour: 9.5, sx: 0.16 },
-  interview: { pos: [-1.2, 1.8, 5.2], look: [-3.6, 0.95, 0.2], fov: 38, hour: 17.3, sx: 0.16 },
-  resume: { pos: [10.4, 2.4, -6.4], look: [4.6, 1.5, -1.6], fov: 40, hour: 6.6, sx: 0.14 },
-};
-const sub = $('.sub-hero[data-view]');
-if (sub) {
-  const v = SUB[sub.dataset.view]; setClock(v.hour);
-  const go = () => idle(async () => {
-    const stage = $('.stage', sub), k = await mountTokyo(stage);
-    if (!k) return;
-    let t = 0; k.setView(v); k.snap(); k.render();
-    k.onFrame = (dt) => { t += dt; const a = Math.sin(t * 0.09) * 0.16, dx = v.pos[0] - v.look[0], dz = v.pos[2] - v.look[2]; k.setView({ ...v, pos: [v.look[0] + dx * Math.cos(a) - dz * Math.sin(a), v.pos[1], v.look[2] + dx * Math.sin(a) + dz * Math.cos(a)] }); };
-    stage.classList.add('live');
-    new ResizeObserver(() => k.resize()).observe(stage);
-    if (!reduced) {
-      let vis = true; const sync = () => (vis && !document.hidden ? k.start() : k.stop());
-      new IntersectionObserver(([e]) => { vis = e.isIntersecting; sync(); }).observe(sub);
-      document.addEventListener('visibilitychange', sync); sync();
-    }
-  });
-  document.readyState === 'complete' ? go() : addEventListener('load', go);
-}

@@ -55,9 +55,7 @@ mark { background: linear-gradient(transparent 62%, rgb(255 102 0 / .55) 62%); c
 .hrs span { font-weight: 800; font-size: 1.5rem; }
 .traits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
 .traits dt { font-weight: 800; font-size: 1.35rem; }
-.hanko { width: 7rem; color: #ff5b4a; }
-.js .hanko { transform: scale(1.8) rotate(-18deg); opacity: 0; transition: transform .35s var(--ease), opacity .15s; transition-delay: calc(var(--i) * .3s + .3s); }
-.js .in .hanko { transform: rotate(-8deg); opacity: 1; }
+.hanko { transform: rotate(-8deg); width: 7rem; color: #ff5b4a; }
 .hanko.red { color: #c9281e; }
 .gate4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
 .gate4 h3 { margin: 1.2rem 0 .4rem; font-size: 1.7rem; }
@@ -94,4 +92,4 @@ mark { background: linear-gradient(transparent 62%, rgb(255 102 0 / .55) 62%); c
   .hanko { width: 5.4rem; }
   .stack > div { grid-template-columns: 1fr; gap: .1rem; }
 }
-@media (prefers-reduced-motion: reduce) { .js .hanko { transform: rotate(-8deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { 
