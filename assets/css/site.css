@@ -227,9 +227,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .proj h4 { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--ink-2); }
 .proj .chips { margin-top: .5rem; }
 .proj .chips li { border-color: var(--navy); font-weight: 600; }
-.stackbox { margin-top: clamp(1rem, 1.7vw, 1.5rem); padding: clamp(1.3rem, 2.4vw, 2rem) clamp(1.3rem, 2.4vw, 2.2rem); background: var(--night); border-radius: 8px; }
+.stackbox { color: #fff; margin-top: clamp(1rem, 1.7vw, 1.5rem); padding: clamp(1.3rem, 2.4vw, 2rem) clamp(1.3rem, 2.4vw, 2.2rem); background: var(--night); border-radius: 8px; }
 .stackbar { display: grid; grid-template-columns: 1.3fr 1.25fr .9fr 1.7fr; gap: 1.4rem 2rem; }
-.stackbox .fine { margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid var(--rule-n); }
+.stackbox .fine { color: #fff; font-size: 1.0625rem; font-weight: 500; margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid var(--rule-n); }
 .stackbar dt { color: #ffb27a; font-weight: 700; }
 .stackbar dd { font-weight: 700; font-size: 1.15rem; line-height: 1.6; }
 
@@ -421,6 +421,7 @@ form { display: grid; gap: 1.15rem; }
   .steps { grid-template-columns: 1fr; row-gap: 0; }
   .steps::before { display: block; left: .65rem; right: auto; top: .5rem; bottom: 5rem; width: 8px; height: auto; }
   .steps li { padding: 0 0 1.8rem 3rem; }
+  .steps li:last-child { background: #fff; }
   .steps .jp { margin-bottom: .2rem; } .steps .when { margin-top: .4rem; }
   .proj, .terms, .stages { grid-template-columns: 1fr; }
   .stages li, .stages li:first-child { clip-path: none; border-left: 8px solid var(--orange); padding: 1.1rem 1.3rem; }
